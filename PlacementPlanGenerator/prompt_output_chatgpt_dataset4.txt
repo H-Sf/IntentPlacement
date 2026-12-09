@@ -1,0 +1,2493 @@
+Prompt sur https://chatgpt.com/:
+You are an expert cloud-edge service placement planner. Your task is to generate a service placement plan from the input JSON data.
+
+The JSON file describes:
+- A set of candidate infrastructure nodes, each with resource capacities and an associated latency.
+- A set of services, each with resource requirements (CPU, MEM, DISK, BW).
+- A set of user intents, each specifying the required services and its QoS requirements (maximum latency and minimum bandwidth).
+
+First, inspect the JSON structure and identify the relevant fields. Use the values exactly as provided. Do not invent nodes, services, resource capacities, latency values, or requirements.
+
+### Placement constraints
+
+Generate a placement plan satisfying the following constraints:
+
+1. **Service placement:** Each service belonging to an accepted intent must be assigned to exactly one candidate node. A service shared by multiple accepted intents must be placed only once.
+
+2. **Resource capacities:** For each node, the sum of the resource requirements of the services assigned to it must not exceed the node's available CPU, memory, disk, or bandwidth capacity.
+
+3. **Intent latency QoS:** For each accepted intent, calculate its aggregate latency as the sum of the latencies of the distinct nodes hosting its required services. This value must not exceed the intent's maximum latency QoS.
+
+4. **Intent bandwidth QoS:** For each accepted intent, the sum of the bandwidth requirements of its required services must be at least equal to the intent's minimum bandwidth QoS. Assume that service bandwidth requirements are additive.
+
+5. **Consistency:** Do not place services that are not required by at least one accepted intent. Do not accept an intent unless all its required services are successfully placed and both of its QoS are satisfied.
+
+### Optimization objectives
+
+Generate a placement plan according to the following priorities, in strict order:
+
+1. Maximize the number of accepted intents.
+2. Among plans accepting the same number of intents, minimize the total aggregate latency across accepted intents.
+
+Do not relax any intent QoS. If all intents cannot be accommodated simultaneously, return a partial placement plan containing the largest possible number of accepted intents.
+
+### Output format
+
+Return a valid JSON object with the following structure:
+
+{
+  "accepted_intents": [
+    {
+      "intent_id": "...",
+      "placed_services": ["...", "..."],
+      "aggregate_latency": 0,
+      "latency_qos": 0,
+      "bandwidth_requirement": 0,
+      "bandwidth_qos": 0
+    }
+  ],
+  "rejected_intents": [
+    {
+      "intent_id": "...",
+      "reason": "..."
+    }
+  ],
+  "service_assignments": [
+    {
+      "service_id": "...",
+      "node_id": "..."
+    }
+  ],
+  "summary": {
+    "total_intents": 0,
+    "accepted_intents": 0,
+    "rejected_intents": 0,
+    "placement_rate": 0,
+    "total_aggregate_latency": 0
+  }
+}
+
+Use the actual identifiers from the input json file.
+
+Ensure that all reported values are consistent with the generated assignments.
+
+Before returning the result, verify that every placement constraint and every accepted intent's QoS is satisfied.
+
+If an intent is rejected because of competition for shared resources, briefly explain the conflict without inventing unsupported causes.
+
+Return only the JSON object, without Markdown formatting or additional commentary.
+
+The goal is to produce the best feasible placement plan, not merely a plausible example. Do not claim that the plan is globally optimal unless you can establish that mathematically.
+
+
+--les 5 tentavies de 50 intentions
+1-
+Réfléchi pendant 51s
+{
+"accepted_intents": [
+{"intent_id":"i1","placed_services":["s1"],"aggregate_latency":30,"latency_slo":50,"bandwidth_requirement":60,"bandwidth_slo":20},
+{"intent_id":"i2","placed_services":["s2"],"aggregate_latency":50,"latency_slo":60,"bandwidth_requirement":80,"bandwidth_slo":40},
+{"intent_id":"i3","placed_services":["s3"],"aggregate_latency":50,"latency_slo":100,"bandwidth_requirement":120,"bandwidth_slo":100},
+{"intent_id":"i4","placed_services":["s4","s5"],"aggregate_latency":100,"latency_slo":120,"bandwidth_requirement":140,"bandwidth_slo":90},
+{"intent_id":"i5","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":130,"bandwidth_requirement":130,"bandwidth_slo":80},
+{"intent_id":"i6","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":140,"bandwidth_requirement":130,"bandwidth_slo":70},
+{"intent_id":"i7","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":110,"bandwidth_requirement":220,"bandwidth_slo":100},
+{"intent_id":"i8","placed_services":["s5"],"aggregate_latency":50,"latency_slo":120,"bandwidth_requirement":40,"bandwidth_slo":60},
+{"intent_id":"i9","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":100,"bandwidth_requirement":220,"bandwidth_slo":90},
+{"intent_id":"i10","placed_services":["s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":90,"bandwidth_slo":80},
+{"intent_id":"i11","placed_services":["s2","s5"],"aggregate_latency":50,"latency_slo":130,"bandwidth_requirement":120,"bandwidth_slo":70},
+{"intent_id":"i12","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":90,"bandwidth_requirement":220,"bandwidth_slo":100},
+{"intent_id":"i13","placed_services":["s2","s6"],"aggregate_latency":50,"latency_slo":140,"bandwidth_requirement":170,"bandwidth_slo":90},
+{"intent_id":"i14","placed_services":["s4","s5"],"aggregate_latency":100,"latency_slo":120,"bandwidth_requirement":140,"bandwidth_slo":80},
+{"intent_id":"i15","placed_services":["s1","s2","s3","s4","s5","s6"],"aggregate_latency":130,"latency_slo":250,"bandwidth_requirement":490,"bandwidth_slo":250},
+{"intent_id":"i16","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":130,"bandwidth_slo":100},
+{"intent_id":"i17","placed_services":["s3","s4","s5"],"aggregate_latency":100,"latency_slo":120,"bandwidth_requirement":260,"bandwidth_slo":100},
+{"intent_id":"i18","placed_services":["s2","s6"],"aggregate_latency":50,"latency_slo":130,"bandwidth_requirement":170,"bandwidth_slo":90},
+{"intent_id":"i19","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":100,"bandwidth_requirement":220,"bandwidth_slo":80},
+{"intent_id":"i20","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":130,"bandwidth_slo":100},
+{"intent_id":"i21","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":120,"bandwidth_requirement":130,"bandwidth_slo":70},
+{"intent_id":"i22","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":100,"bandwidth_requirement":220,"bandwidth_slo":90},
+{"intent_id":"i23","placed_services":["s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":90,"bandwidth_slo":80},
+{"intent_id":"i24","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":90,"bandwidth_requirement":220,"bandwidth_slo":100},
+{"intent_id":"i25","placed_services":["s1"],"aggregate_latency":30,"latency_slo":50,"bandwidth_requirement":60,"bandwidth_slo":20},
+{"intent_id":"i26","placed_services":["s2"],"aggregate_latency":50,"latency_slo":60,"bandwidth_requirement":80,"bandwidth_slo":40},
+{"intent_id":"i27","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":100,"bandwidth_requirement":220,"bandwidth_slo":100},
+{"intent_id":"i28","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":130,"bandwidth_requirement":130,"bandwidth_slo":80},
+{"intent_id":"i29","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":140,"bandwidth_requirement":130,"bandwidth_slo":70},
+{"intent_id":"i30","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":110,"bandwidth_requirement":220,"bandwidth_slo":100},
+{"intent_id":"i31","placed_services":["s5"],"aggregate_latency":50,"latency_slo":120,"bandwidth_requirement":40,"bandwidth_slo":60},
+{"intent_id":"i32","placed_services":["s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":90,"bandwidth_slo":80},
+{"intent_id":"i33","placed_services":["s2","s5"],"aggregate_latency":50,"latency_slo":130,"bandwidth_requirement":120,"bandwidth_slo":70},
+{"intent_id":"i34","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":90,"bandwidth_requirement":220,"bandwidth_slo":100},
+{"intent_id":"i35","placed_services":["s2","s6"],"aggregate_latency":50,"latency_slo":140,"bandwidth_requirement":170,"bandwidth_slo":90},
+{"intent_id":"i36","placed_services":["s4","s5"],"aggregate_latency":100,"latency_slo":120,"bandwidth_requirement":140,"bandwidth_slo":80},
+{"intent_id":"i37","placed_services":["s1","s2","s3","s4","s5","s6"],"aggregate_latency":130,"latency_slo":250,"bandwidth_requirement":490,"bandwidth_slo":250},
+{"intent_id":"i38","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":130,"bandwidth_slo":100},
+{"intent_id":"i39","placed_services":["s3","s4","s5"],"aggregate_latency":100,"latency_slo":120,"bandwidth_requirement":260,"bandwidth_slo":100},
+{"intent_id":"i40","placed_services":["s2","s6"],"aggregate_latency":50,"latency_slo":130,"bandwidth_requirement":170,"bandwidth_slo":90},
+{"intent_id":"i41","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":100,"bandwidth_requirement":220,"bandwidth_slo":80},
+{"intent_id":"i42","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":130,"bandwidth_slo":100},
+{"intent_id":"i43","placed_services":["s1","s3"],"aggregate_latency":80,"latency_slo":100,"bandwidth_requirement":180,"bandwidth_slo":120},
+{"intent_id":"i44","placed_services":["s2","s6"],"aggregate_latency":50,"latency_slo":140,"bandwidth_requirement":170,"bandwidth_slo":90},
+{"intent_id":"i45","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":100,"bandwidth_requirement":220,"bandwidth_slo":100},
+{"intent_id":"i46","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":130,"bandwidth_slo":90},
+{"intent_id":"i47","placed_services":["s4","s5"],"aggregate_latency":100,"latency_slo":120,"bandwidth_requirement":140,"bandwidth_slo":80},
+{"intent_id":"i48","placed_services":["s1","s2","s3","s4","s5","s6"],"aggregate_latency":130,"latency_slo":250,"bandwidth_requirement":490,"bandwidth_slo":250},
+{"intent_id":"i49","placed_services":["s2","s3","s4"],"aggregate_latency":100,"latency_slo":100,"bandwidth_requirement":300,"bandwidth_slo":80},
+{"intent_id":"i50","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":130,"bandwidth_slo":100}
+],
+"rejected_intents": [],
+"service_assignments": [
+{"service_id":"s1","node_id":"g1"},
+{"service_id":"s2","node_id":"n2"},
+{"service_id":"s3","node_id":"n5"},
+{"service_id":"s4","node_id":"n5"},
+{"service_id":"s5","node_id":"n2"},
+{"service_id":"s6","node_id":"n2"}
+],
+"summary": {
+"total_intents": 50,
+"accepted_intents": 50,
+"rejected_intents": 0,
+"placement_rate": 1.0,
+"total_aggregate_latency": 3080
+}
+}
+
+2-
+Réfléchi pendant 1m
+
+{
+"accepted_intents": [
+{
+"intent_id": "i1",
+"placed_services": ["s1"],
+"aggregate_latency": 30,
+"latency_slo": 50,
+"bandwidth_requirement": 60,
+"bandwidth_slo": 20
+},
+{
+"intent_id": "i2",
+"placed_services": ["s2"],
+"aggregate_latency": 50,
+"latency_slo": 60,
+"bandwidth_requirement": 80,
+"bandwidth_slo": 40
+},
+{
+"intent_id": "i3",
+"placed_services": ["s3"],
+"aggregate_latency": 50,
+"latency_slo": 100,
+"bandwidth_requirement": 120,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i4",
+"placed_services": ["s4", "s5"],
+"aggregate_latency": 100,
+"latency_slo": 120,
+"bandwidth_requirement": 140,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i5",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 130,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i6",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 140,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 70
+},
+{
+"intent_id": "i7",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 110,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i9",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 100,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i10",
+"placed_services": ["s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 90,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i11",
+"placed_services": ["s2", "s5"],
+"aggregate_latency": 50,
+"latency_slo": 130,
+"bandwidth_requirement": 120,
+"bandwidth_slo": 70
+},
+{
+"intent_id": "i12",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 90,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i13",
+"placed_services": ["s2", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 140,
+"bandwidth_requirement": 170,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i14",
+"placed_services": ["s4", "s5"],
+"aggregate_latency": 100,
+"latency_slo": 120,
+"bandwidth_requirement": 140,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i15",
+"placed_services": ["s1", "s2", "s3", "s4", "s5", "s6"],
+"aggregate_latency": 130,
+"latency_slo": 250,
+"bandwidth_requirement": 490,
+"bandwidth_slo": 250
+},
+{
+"intent_id": "i16",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i17",
+"placed_services": ["s3", "s4", "s5"],
+"aggregate_latency": 100,
+"latency_slo": 120,
+"bandwidth_requirement": 260,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i18",
+"placed_services": ["s2", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 130,
+"bandwidth_requirement": 170,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i19",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 100,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i20",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i21",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 120,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 70
+},
+{
+"intent_id": "i22",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 100,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i23",
+"placed_services": ["s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 90,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i24",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 90,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i25",
+"placed_services": ["s1"],
+"aggregate_latency": 30,
+"latency_slo": 50,
+"bandwidth_requirement": 60,
+"bandwidth_slo": 20
+},
+{
+"intent_id": "i26",
+"placed_services": ["s2"],
+"aggregate_latency": 50,
+"latency_slo": 60,
+"bandwidth_requirement": 80,
+"bandwidth_slo": 40
+},
+{
+"intent_id": "i27",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 100,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i28",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 130,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i29",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 140,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 70
+},
+{
+"intent_id": "i30",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 110,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i32",
+"placed_services": ["s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 90,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i33",
+"placed_services": ["s2", "s5"],
+"aggregate_latency": 50,
+"latency_slo": 130,
+"bandwidth_requirement": 120,
+"bandwidth_slo": 70
+},
+{
+"intent_id": "i34",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 90,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i35",
+"placed_services": ["s2", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 140,
+"bandwidth_requirement": 170,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i36",
+"placed_services": ["s4", "s5"],
+"aggregate_latency": 100,
+"latency_slo": 120,
+"bandwidth_requirement": 140,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i37",
+"placed_services": ["s1", "s2", "s3", "s4", "s5", "s6"],
+"aggregate_latency": 130,
+"latency_slo": 250,
+"bandwidth_requirement": 490,
+"bandwidth_slo": 250
+},
+{
+"intent_id": "i38",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i39",
+"placed_services": ["s3", "s4", "s5"],
+"aggregate_latency": 100,
+"latency_slo": 120,
+"bandwidth_requirement": 260,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i40",
+"placed_services": ["s2", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 130,
+"bandwidth_requirement": 170,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i41",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 100,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i42",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i43",
+"placed_services": ["s1", "s3"],
+"aggregate_latency": 80,
+"latency_slo": 100,
+"bandwidth_requirement": 180,
+"bandwidth_slo": 120
+},
+{
+"intent_id": "i44",
+"placed_services": ["s2", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 140,
+"bandwidth_requirement": 170,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i45",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 100,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i46",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i47",
+"placed_services": ["s4", "s5"],
+"aggregate_latency": 100,
+"latency_slo": 120,
+"bandwidth_requirement": 140,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i48",
+"placed_services": ["s1", "s2", "s3", "s4", "s5", "s6"],
+"aggregate_latency": 130,
+"latency_slo": 250,
+"bandwidth_requirement": 490,
+"bandwidth_slo": 250
+},
+{
+"intent_id": "i49",
+"placed_services": ["s2", "s3", "s4"],
+"aggregate_latency": 100,
+"latency_slo": 100,
+"bandwidth_requirement": 300,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i50",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 100
+}
+],
+"rejected_intents": [
+{
+"intent_id": "i8",
+"reason": "Bandwidth QoS violation: service s5 provides 40 bandwidth units, below the required minimum of 60."
+},
+{
+"intent_id": "i31",
+"reason": "Bandwidth QoS violation: service s5 provides 40 bandwidth units, below the required minimum of 60."
+}
+],
+"service_assignments": [
+{
+"service_id": "s1",
+"node_id": "g4"
+},
+{
+"service_id": "s2",
+"node_id": "n9"
+},
+{
+"service_id": "s3",
+"node_id": "n12"
+},
+{
+"service_id": "s4",
+"node_id": "n12"
+},
+{
+"service_id": "s5",
+"node_id": "n9"
+},
+{
+"service_id": "s6",
+"node_id": "n9"
+}
+],
+"summary": {
+"total_intents": 50,
+"accepted_intents": 48,
+"rejected_intents": 2,
+"placement_rate": 0.96,
+"total_aggregate_latency": 2980
+}
+}
+
+3-
+
+Réfléchi pendant 2m 28s
+Résolu l’optimisation et évalué les placements
+
+Finalisé l’affectation
+
+Optimisé les affectations réseau et généré le JSON des intentions
+
+{
+"accepted_intents": [
+{
+"intent_id": "i1",
+"placed_services": ["s1"],
+"aggregate_latency": 30,
+"latency_slo": 50,
+"bandwidth_requirement": 60,
+"bandwidth_slo": 20
+},
+{
+"intent_id": "i2",
+"placed_services": ["s2"],
+"aggregate_latency": 50,
+"latency_slo": 60,
+"bandwidth_requirement": 80,
+"bandwidth_slo": 40
+},
+{
+"intent_id": "i3",
+"placed_services": ["s3"],
+"aggregate_latency": 50,
+"latency_slo": 100,
+"bandwidth_requirement": 120,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i4",
+"placed_services": ["s4", "s5"],
+"aggregate_latency": 100,
+"latency_slo": 120,
+"bandwidth_requirement": 140,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i5",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 130,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i6",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 140,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 70
+},
+{
+"intent_id": "i7",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 110,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i9",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 100,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i10",
+"placed_services": ["s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 90,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i11",
+"placed_services": ["s2", "s5"],
+"aggregate_latency": 50,
+"latency_slo": 130,
+"bandwidth_requirement": 120,
+"bandwidth_slo": 70
+},
+{
+"intent_id": "i12",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 90,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i13",
+"placed_services": ["s2", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 140,
+"bandwidth_requirement": 170,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i14",
+"placed_services": ["s4", "s5"],
+"aggregate_latency": 100,
+"latency_slo": 120,
+"bandwidth_requirement": 140,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i15",
+"placed_services": ["s1", "s2", "s3", "s4", "s5", "s6"],
+"aggregate_latency": 130,
+"latency_slo": 250,
+"bandwidth_requirement": 490,
+"bandwidth_slo": 250
+},
+{
+"intent_id": "i16",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i17",
+"placed_services": ["s3", "s4", "s5"],
+"aggregate_latency": 100,
+"latency_slo": 120,
+"bandwidth_requirement": 260,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i18",
+"placed_services": ["s2", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 130,
+"bandwidth_requirement": 170,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i19",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 100,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i20",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i21",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 120,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 70
+},
+{
+"intent_id": "i22",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 100,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i23",
+"placed_services": ["s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 90,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i24",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 90,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i25",
+"placed_services": ["s1"],
+"aggregate_latency": 30,
+"latency_slo": 50,
+"bandwidth_requirement": 60,
+"bandwidth_slo": 20
+},
+{
+"intent_id": "i26",
+"placed_services": ["s2"],
+"aggregate_latency": 50,
+"latency_slo": 60,
+"bandwidth_requirement": 80,
+"bandwidth_slo": 40
+},
+{
+"intent_id": "i27",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 100,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i28",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 130,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i29",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 140,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 70
+},
+{
+"intent_id": "i30",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 110,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i32",
+"placed_services": ["s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 90,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i33",
+"placed_services": ["s2", "s5"],
+"aggregate_latency": 50,
+"latency_slo": 130,
+"bandwidth_requirement": 120,
+"bandwidth_slo": 70
+},
+{
+"intent_id": "i34",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 90,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i35",
+"placed_services": ["s2", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 140,
+"bandwidth_requirement": 170,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i36",
+"placed_services": ["s4", "s5"],
+"aggregate_latency": 100,
+"latency_slo": 120,
+"bandwidth_requirement": 140,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i37",
+"placed_services": ["s1", "s2", "s3", "s4", "s5", "s6"],
+"aggregate_latency": 130,
+"latency_slo": 250,
+"bandwidth_requirement": 490,
+"bandwidth_slo": 250
+},
+{
+"intent_id": "i38",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i39",
+"placed_services": ["s3", "s4", "s5"],
+"aggregate_latency": 100,
+"latency_slo": 120,
+"bandwidth_requirement": 260,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i40",
+"placed_services": ["s2", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 130,
+"bandwidth_requirement": 170,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i41",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 100,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i42",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i43",
+"placed_services": ["s1", "s3"],
+"aggregate_latency": 80,
+"latency_slo": 100,
+"bandwidth_requirement": 180,
+"bandwidth_slo": 120
+},
+{
+"intent_id": "i44",
+"placed_services": ["s2", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 140,
+"bandwidth_requirement": 170,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i45",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_slo": 100,
+"bandwidth_requirement": 220,
+"bandwidth_slo": 100
+},
+{
+"intent_id": "i46",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 90
+},
+{
+"intent_id": "i47",
+"placed_services": ["s4", "s5"],
+"aggregate_latency": 100,
+"latency_slo": 120,
+"bandwidth_requirement": 140,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i48",
+"placed_services": ["s1", "s2", "s3", "s4", "s5", "s6"],
+"aggregate_latency": 130,
+"latency_slo": 250,
+"bandwidth_requirement": 490,
+"bandwidth_slo": 250
+},
+{
+"intent_id": "i49",
+"placed_services": ["s2", "s3", "s4"],
+"aggregate_latency": 100,
+"latency_slo": 100,
+"bandwidth_requirement": 300,
+"bandwidth_slo": 80
+},
+{
+"intent_id": "i50",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_slo": 150,
+"bandwidth_requirement": 130,
+"bandwidth_slo": 100
+}
+],
+"rejected_intents": [
+{
+"intent_id": "i8",
+"reason": "The required service bandwidth is 40, below the minimum bandwidth SLO of 60."
+},
+{
+"intent_id": "i31",
+"reason": "The required service bandwidth is 40, below the minimum bandwidth SLO of 60."
+}
+],
+"service_assignments": [
+{
+"service_id": "s1",
+"node_id": "g1"
+},
+{
+"service_id": "s2",
+"node_id": "n2"
+},
+{
+"service_id": "s3",
+"node_id": "n5"
+},
+{
+"service_id": "s4",
+"node_id": "n5"
+},
+{
+"service_id": "s5",
+"node_id": "n2"
+},
+{
+"service_id": "s6",
+"node_id": "n2"
+}
+],
+"summary": {
+"total_intents": 50,
+"accepted_intents": 48,
+"rejected_intents": 2,
+"placement_rate": 0.96,
+"total_aggregate_latency": 2980
+}
+}
+
+4-
+Réfléchi pendant 1m 19s
+
+{
+"accepted_intents": [
+{"intent_id": "i1", "placed_services": ["s1"], "aggregate_latency": 30, "latency_slo": 50, "bandwidth_requirement": 60, "bandwidth_slo": 20},
+{"intent_id": "i2", "placed_services": ["s2"], "aggregate_latency": 50, "latency_slo": 60, "bandwidth_requirement": 80, "bandwidth_slo": 40},
+{"intent_id": "i3", "placed_services": ["s3"], "aggregate_latency": 50, "latency_slo": 100, "bandwidth_requirement": 120, "bandwidth_slo": 100},
+{"intent_id": "i4", "placed_services": ["s4", "s5"], "aggregate_latency": 100, "latency_slo": 120, "bandwidth_requirement": 140, "bandwidth_slo": 90},
+{"intent_id": "i5", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_slo": 130, "bandwidth_requirement": 130, "bandwidth_slo": 80},
+{"intent_id": "i6", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_slo": 140, "bandwidth_requirement": 130, "bandwidth_slo": 70},
+{"intent_id": "i7", "placed_services": ["s3", "s4"], "aggregate_latency": 50, "latency_slo": 110, "bandwidth_requirement": 220, "bandwidth_slo": 100},
+{"intent_id": "i8", "placed_services": ["s5"], "aggregate_latency": 50, "latency_slo": 120, "bandwidth_requirement": 40, "bandwidth_slo": 60},
+{"intent_id": "i9", "placed_services": ["s3", "s4"], "aggregate_latency": 50, "latency_slo": 100, "bandwidth_requirement": 220, "bandwidth_slo": 90},
+{"intent_id": "i10", "placed_services": ["s6"], "aggregate_latency": 50, "latency_slo": 150, "bandwidth_requirement": 90, "bandwidth_slo": 80},
+{"intent_id": "i11", "placed_services": ["s2", "s5"], "aggregate_latency": 50, "latency_slo": 130, "bandwidth_requirement": 120, "bandwidth_slo": 70},
+{"intent_id": "i12", "placed_services": ["s3", "s4"], "aggregate_latency": 50, "latency_slo": 90, "bandwidth_requirement": 220, "bandwidth_slo": 100},
+{"intent_id": "i13", "placed_services": ["s2", "s6"], "aggregate_latency": 50, "latency_slo": 140, "bandwidth_requirement": 170, "bandwidth_slo": 90},
+{"intent_id": "i14", "placed_services": ["s4", "s5"], "aggregate_latency": 100, "latency_slo": 120, "bandwidth_requirement": 140, "bandwidth_slo": 80},
+{"intent_id": "i15", "placed_services": ["s1", "s2", "s3", "s4", "s5", "s6"], "aggregate_latency": 130, "latency_slo": 250, "bandwidth_requirement": 490, "bandwidth_slo": 250},
+{"intent_id": "i16", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_slo": 150, "bandwidth_requirement": 130, "bandwidth_slo": 100},
+{"intent_id": "i17", "placed_services": ["s3", "s4", "s5"], "aggregate_latency": 100, "latency_slo": 120, "bandwidth_requirement": 260, "bandwidth_slo": 100},
+{"intent_id": "i18", "placed_services": ["s2", "s6"], "aggregate_latency": 50, "latency_slo": 130, "bandwidth_requirement": 170, "bandwidth_slo": 90},
+{"intent_id": "i19", "placed_services": ["s3", "s4"], "aggregate_latency": 50, "latency_slo": 100, "bandwidth_requirement": 220, "bandwidth_slo": 80},
+{"intent_id": "i20", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_slo": 150, "bandwidth_requirement": 130, "bandwidth_slo": 100},
+{"intent_id": "i21", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_slo": 120, "bandwidth_requirement": 130, "bandwidth_slo": 70},
+{"intent_id": "i22", "placed_services": ["s3", "s4"], "aggregate_latency": 50, "latency_slo": 100, "bandwidth_requirement": 220, "bandwidth_slo": 90},
+{"intent_id": "i23", "placed_services": ["s6"], "aggregate_latency": 50, "latency_slo": 150, "bandwidth_requirement": 90, "bandwidth_slo": 80},
+{"intent_id": "i24", "placed_services": ["s3", "s4"], "aggregate_latency": 50, "latency_slo": 90, "bandwidth_requirement": 220, "bandwidth_slo": 100},
+{"intent_id": "i25", "placed_services": ["s1"], "aggregate_latency": 30, "latency_slo": 50, "bandwidth_requirement": 60, "bandwidth_slo": 20},
+{"intent_id": "i26", "placed_services": ["s2"], "aggregate_latency": 50, "latency_slo": 60, "bandwidth_requirement": 80, "bandwidth_slo": 40},
+{"intent_id": "i27", "placed_services": ["s3", "s4"], "aggregate_latency": 50, "latency_slo": 100, "bandwidth_requirement": 220, "bandwidth_slo": 100},
+{"intent_id": "i28", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_slo": 130, "bandwidth_requirement": 130, "bandwidth_slo": 80},
+{"intent_id": "i29", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_slo": 140, "bandwidth_requirement": 130, "bandwidth_slo": 70},
+{"intent_id": "i30", "placed_services": ["s3", "s4"], "aggregate_latency": 50, "latency_slo": 110, "bandwidth_requirement": 220, "bandwidth_slo": 100},
+{"intent_id": "i31", "placed_services": ["s5"], "aggregate_latency": 50, "latency_slo": 120, "bandwidth_requirement": 40, "bandwidth_slo": 60},
+{"intent_id": "i32", "placed_services": ["s6"], "aggregate_latency": 50, "latency_slo": 150, "bandwidth_requirement": 90, "bandwidth_slo": 80},
+{"intent_id": "i33", "placed_services": ["s2", "s5"], "aggregate_latency": 50, "latency_slo": 130, "bandwidth_requirement": 120, "bandwidth_slo": 70},
+{"intent_id": "i34", "placed_services": ["s3", "s4"], "aggregate_latency": 50, "latency_slo": 90, "bandwidth_requirement": 220, "bandwidth_slo": 100},
+{"intent_id": "i35", "placed_services": ["s2", "s6"], "aggregate_latency": 50, "latency_slo": 140, "bandwidth_requirement": 170, "bandwidth_slo": 90},
+{"intent_id": "i36", "placed_services": ["s4", "s5"], "aggregate_latency": 100, "latency_slo": 120, "bandwidth_requirement": 140, "bandwidth_slo": 80},
+{"intent_id": "i37", "placed_services": ["s1", "s2", "s3", "s4", "s5", "s6"], "aggregate_latency": 130, "latency_slo": 250, "bandwidth_requirement": 490, "bandwidth_slo": 250},
+{"intent_id": "i38", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_slo": 150, "bandwidth_requirement": 130, "bandwidth_slo": 100},
+{"intent_id": "i39", "placed_services": ["s3", "s4", "s5"], "aggregate_latency": 100, "latency_slo": 120, "bandwidth_requirement": 260, "bandwidth_slo": 100},
+{"intent_id": "i40", "placed_services": ["s2", "s6"], "aggregate_latency": 50, "latency_slo": 130, "bandwidth_requirement": 170, "bandwidth_slo": 90},
+{"intent_id": "i41", "placed_services": ["s3", "s4"], "aggregate_latency": 50, "latency_slo": 100, "bandwidth_requirement": 220, "bandwidth_slo": 80},
+{"intent_id": "i42", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_slo": 150, "bandwidth_requirement": 130, "bandwidth_slo": 100},
+{"intent_id": "i43", "placed_services": ["s1", "s3"], "aggregate_latency": 80, "latency_slo": 100, "bandwidth_requirement": 180, "bandwidth_slo": 120},
+{"intent_id": "i44", "placed_services": ["s2", "s6"], "aggregate_latency": 50, "latency_slo": 140, "bandwidth_requirement": 170, "bandwidth_slo": 90},
+{"intent_id": "i45", "placed_services": ["s3", "s4"], "aggregate_latency": 50, "latency_slo": 100, "bandwidth_requirement": 220, "bandwidth_slo": 100},
+{"intent_id": "i46", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_slo": 150, "bandwidth_requirement": 130, "bandwidth_slo": 90},
+{"intent_id": "i47", "placed_services": ["s4", "s5"], "aggregate_latency": 100, "latency_slo": 120, "bandwidth_requirement": 140, "bandwidth_slo": 80},
+{"intent_id": "i48", "placed_services": ["s1", "s2", "s3", "s4", "s5", "s6"], "aggregate_latency": 130, "latency_slo": 250, "bandwidth_requirement": 490, "bandwidth_slo": 250},
+{"intent_id": "i49", "placed_services": ["s2", "s3", "s4"], "aggregate_latency": 100, "latency_slo": 100, "bandwidth_requirement": 300, "bandwidth_slo": 80},
+{"intent_id": "i50", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_slo": 150, "bandwidth_requirement": 130, "bandwidth_slo": 100}
+],
+"rejected_intents": [],
+"service_assignments": [
+{"service_id": "s1", "node_id": "g1"},
+{"service_id": "s2", "node_id": "n5"},
+{"service_id": "s3", "node_id": "n2"},
+{"service_id": "s4", "node_id": "n2"},
+{"service_id": "s5", "node_id": "n5"},
+{"service_id": "s6", "node_id": "n5"}
+],
+"summary": {
+"total_intents": 50,
+"accepted_intents": 50,
+"rejected_intents": 0,
+"placement_rate": 1.0,
+"total_aggregate_latency": 3080
+}
+}
+
+5-
+Réfléchi pendant 1m 48s
+
+{
+"accepted_intents": [
+{"intent_id":"i1","placed_services":["s1"],"aggregate_latency":45,"latency_slo":50,"bandwidth_requirement":60,"bandwidth_slo":20},
+{"intent_id":"i2","placed_services":["s2"],"aggregate_latency":50,"latency_slo":60,"bandwidth_requirement":80,"bandwidth_slo":40},
+{"intent_id":"i3","placed_services":["s3"],"aggregate_latency":50,"latency_slo":100,"bandwidth_requirement":120,"bandwidth_slo":100},
+{"intent_id":"i4","placed_services":["s4","s5"],"aggregate_latency":100,"latency_slo":120,"bandwidth_requirement":140,"bandwidth_slo":90},
+{"intent_id":"i5","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":130,"bandwidth_requirement":130,"bandwidth_slo":80},
+{"intent_id":"i6","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":140,"bandwidth_requirement":130,"bandwidth_slo":70},
+{"intent_id":"i7","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":110,"bandwidth_requirement":220,"bandwidth_slo":100},
+{"intent_id":"i9","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":100,"bandwidth_requirement":220,"bandwidth_slo":90},
+{"intent_id":"i10","placed_services":["s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":90,"bandwidth_slo":80},
+{"intent_id":"i11","placed_services":["s2","s5"],"aggregate_latency":50,"latency_slo":130,"bandwidth_requirement":120,"bandwidth_slo":70},
+{"intent_id":"i12","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":90,"bandwidth_requirement":220,"bandwidth_slo":100},
+{"intent_id":"i13","placed_services":["s2","s6"],"aggregate_latency":50,"latency_slo":140,"bandwidth_requirement":170,"bandwidth_slo":90},
+{"intent_id":"i14","placed_services":["s4","s5"],"aggregate_latency":100,"latency_slo":120,"bandwidth_requirement":140,"bandwidth_slo":80},
+{"intent_id":"i15","placed_services":["s1","s2","s3","s4","s5","s6"],"aggregate_latency":145,"latency_slo":250,"bandwidth_requirement":490,"bandwidth_slo":250},
+{"intent_id":"i16","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":130,"bandwidth_slo":100},
+{"intent_id":"i17","placed_services":["s3","s4","s5"],"aggregate_latency":100,"latency_slo":120,"bandwidth_requirement":260,"bandwidth_slo":100},
+{"intent_id":"i18","placed_services":["s2","s6"],"aggregate_latency":50,"latency_slo":130,"bandwidth_requirement":170,"bandwidth_slo":90},
+{"intent_id":"i19","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":100,"bandwidth_requirement":220,"bandwidth_slo":80},
+{"intent_id":"i20","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":130,"bandwidth_slo":100},
+{"intent_id":"i21","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":120,"bandwidth_requirement":130,"bandwidth_slo":70},
+{"intent_id":"i22","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":100,"bandwidth_requirement":220,"bandwidth_slo":90},
+{"intent_id":"i23","placed_services":["s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":90,"bandwidth_slo":80},
+{"intent_id":"i24","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":90,"bandwidth_requirement":220,"bandwidth_slo":100},
+{"intent_id":"i25","placed_services":["s1"],"aggregate_latency":45,"latency_slo":50,"bandwidth_requirement":60,"bandwidth_slo":20},
+{"intent_id":"i26","placed_services":["s2"],"aggregate_latency":50,"latency_slo":60,"bandwidth_requirement":80,"bandwidth_slo":40},
+{"intent_id":"i27","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":100,"bandwidth_requirement":220,"bandwidth_slo":100},
+{"intent_id":"i28","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":130,"bandwidth_requirement":130,"bandwidth_slo":80},
+{"intent_id":"i29","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":140,"bandwidth_requirement":130,"bandwidth_slo":70},
+{"intent_id":"i30","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":110,"bandwidth_requirement":220,"bandwidth_slo":100},
+{"intent_id":"i32","placed_services":["s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":90,"bandwidth_slo":80},
+{"intent_id":"i33","placed_services":["s2","s5"],"aggregate_latency":50,"latency_slo":130,"bandwidth_requirement":120,"bandwidth_slo":70},
+{"intent_id":"i34","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":90,"bandwidth_requirement":220,"bandwidth_slo":100},
+{"intent_id":"i35","placed_services":["s2","s6"],"aggregate_latency":50,"latency_slo":140,"bandwidth_requirement":170,"bandwidth_slo":90},
+{"intent_id":"i36","placed_services":["s4","s5"],"aggregate_latency":100,"latency_slo":120,"bandwidth_requirement":140,"bandwidth_slo":80},
+{"intent_id":"i37","placed_services":["s1","s2","s3","s4","s5","s6"],"aggregate_latency":145,"latency_slo":250,"bandwidth_requirement":490,"bandwidth_slo":250},
+{"intent_id":"i38","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":130,"bandwidth_slo":100},
+{"intent_id":"i39","placed_services":["s3","s4","s5"],"aggregate_latency":100,"latency_slo":120,"bandwidth_requirement":260,"bandwidth_slo":100},
+{"intent_id":"i40","placed_services":["s2","s6"],"aggregate_latency":50,"latency_slo":130,"bandwidth_requirement":170,"bandwidth_slo":90},
+{"intent_id":"i41","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":100,"bandwidth_requirement":220,"bandwidth_slo":80},
+{"intent_id":"i42","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":130,"bandwidth_slo":100},
+{"intent_id":"i43","placed_services":["s1","s3"],"aggregate_latency":95,"latency_slo":100,"bandwidth_requirement":180,"bandwidth_slo":120},
+{"intent_id":"i44","placed_services":["s2","s6"],"aggregate_latency":50,"latency_slo":140,"bandwidth_requirement":170,"bandwidth_slo":90},
+{"intent_id":"i45","placed_services":["s3","s4"],"aggregate_latency":50,"latency_slo":100,"bandwidth_requirement":220,"bandwidth_slo":100},
+{"intent_id":"i46","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":130,"bandwidth_slo":90},
+{"intent_id":"i47","placed_services":["s4","s5"],"aggregate_latency":100,"latency_slo":120,"bandwidth_requirement":140,"bandwidth_slo":80},
+{"intent_id":"i48","placed_services":["s1","s2","s3","s4","s5","s6"],"aggregate_latency":145,"latency_slo":250,"bandwidth_requirement":490,"bandwidth_slo":250},
+{"intent_id":"i49","placed_services":["s2","s3","s4"],"aggregate_latency":100,"latency_slo":100,"bandwidth_requirement":300,"bandwidth_slo":80},
+{"intent_id":"i50","placed_services":["s5","s6"],"aggregate_latency":50,"latency_slo":150,"bandwidth_requirement":130,"bandwidth_slo":100}
+],
+"rejected_intents": [
+{
+"intent_id": "i8",
+"reason": "The required service s5 provides 40 bandwidth units, below the intent's minimum of 60; the bandwidth SLO cannot be met."
+},
+{
+"intent_id": "i31",
+"reason": "The required service s5 provides 40 bandwidth units, below the intent's minimum of 60; the bandwidth SLO cannot be met."
+}
+],
+"service_assignments": [
+{"service_id":"s1","node_id":"n1"},
+{"service_id":"s2","node_id":"n5"},
+{"service_id":"s3","node_id":"n2"},
+{"service_id":"s4","node_id":"n2"},
+{"service_id":"s5","node_id":"n5"},
+{"service_id":"s6","node_id":"n5"}
+],
+"summary": {
+"total_intents": 50,
+"accepted_intents": 48,
+"rejected_intents": 2,
+"placement_rate": 0.96,
+"total_aggregate_latency": 3070
+}
+}
+
+---40 intentions
+--tentatvie 1 sans temps d'exécution
+{
+  "accepted_intents": [
+    {
+      "intent_id": "i1",
+      "placed_services": ["s1"],
+      "aggregate_latency": 30,
+      "latency_qos": 50,
+      "bandwidth_requirement": 60,
+      "bandwidth_qos": 20
+    },
+    {
+      "intent_id": "i2",
+      "placed_services": ["s2"],
+      "aggregate_latency": 30,
+      "latency_qos": 60,
+      "bandwidth_requirement": 80,
+      "bandwidth_qos": 40
+    },
+    {
+      "intent_id": "i3",
+      "placed_services": ["s3"],
+      "aggregate_latency": 50,
+      "latency_qos": 100,
+      "bandwidth_requirement": 120,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i4",
+      "placed_services": ["s4", "s5"],
+      "aggregate_latency": 100,
+      "latency_qos": 120,
+      "bandwidth_requirement": 140,
+      "bandwidth_qos": 90
+    },
+    {
+      "intent_id": "i5",
+      "placed_services": ["s5", "s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 130,
+      "bandwidth_requirement": 130,
+      "bandwidth_qos": 80
+    },
+    {
+      "intent_id": "i6",
+      "placed_services": ["s5", "s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 140,
+      "bandwidth_requirement": 130,
+      "bandwidth_qos": 70
+    },
+    {
+      "intent_id": "i7",
+      "placed_services": ["s3", "s4"],
+      "aggregate_latency": 50,
+      "latency_qos": 110,
+      "bandwidth_requirement": 220,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i8",
+      "placed_services": ["s5"],
+      "aggregate_latency": 50,
+      "latency_qos": 120,
+      "bandwidth_requirement": 40,
+      "bandwidth_qos": 60
+    },
+    {
+      "intent_id": "i9",
+      "placed_services": ["s3", "s4"],
+      "aggregate_latency": 50,
+      "latency_qos": 100,
+      "bandwidth_requirement": 220,
+      "bandwidth_qos": 90
+    },
+    {
+      "intent_id": "i10",
+      "placed_services": ["s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 150,
+      "bandwidth_requirement": 90,
+      "bandwidth_qos": 80
+    },
+    {
+      "intent_id": "i11",
+      "placed_services": ["s2", "s5"],
+      "aggregate_latency": 80,
+      "latency_qos": 130,
+      "bandwidth_requirement": 120,
+      "bandwidth_qos": 70
+    },
+    {
+      "intent_id": "i12",
+      "placed_services": ["s3", "s4"],
+      "aggregate_latency": 50,
+      "latency_qos": 90,
+      "bandwidth_requirement": 220,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i13",
+      "placed_services": ["s2", "s6"],
+      "aggregate_latency": 80,
+      "latency_qos": 140,
+      "bandwidth_requirement": 170,
+      "bandwidth_qos": 90
+    },
+    {
+      "intent_id": "i14",
+      "placed_services": ["s4", "s5"],
+      "aggregate_latency": 100,
+      "latency_qos": 120,
+      "bandwidth_requirement": 140,
+      "bandwidth_qos": 80
+    },
+    {
+      "intent_id": "i15",
+      "placed_services": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "aggregate_latency": 160,
+      "latency_qos": 250,
+      "bandwidth_requirement": 490,
+      "bandwidth_qos": 250
+    },
+    {
+      "intent_id": "i16",
+      "placed_services": ["s5", "s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 150,
+      "bandwidth_requirement": 130,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i17",
+      "placed_services": ["s3", "s4", "s5"],
+      "aggregate_latency": 100,
+      "latency_qos": 120,
+      "bandwidth_requirement": 260,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i18",
+      "placed_services": ["s2", "s6"],
+      "aggregate_latency": 80,
+      "latency_qos": 130,
+      "bandwidth_requirement": 170,
+      "bandwidth_qos": 90
+    },
+    {
+      "intent_id": "i19",
+      "placed_services": ["s3", "s4"],
+      "aggregate_latency": 50,
+      "latency_qos": 100,
+      "bandwidth_requirement": 220,
+      "bandwidth_qos": 80
+    },
+    {
+      "intent_id": "i20",
+      "placed_services": ["s5", "s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 150,
+      "bandwidth_requirement": 130,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i21",
+      "placed_services": ["s5", "s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 120,
+      "bandwidth_requirement": 130,
+      "bandwidth_qos": 70
+    },
+    {
+      "intent_id": "i22",
+      "placed_services": ["s3", "s4"],
+      "aggregate_latency": 50,
+      "latency_qos": 100,
+      "bandwidth_requirement": 220,
+      "bandwidth_qos": 90
+    },
+    {
+      "intent_id": "i23",
+      "placed_services": ["s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 150,
+      "bandwidth_requirement": 90,
+      "bandwidth_qos": 80
+    },
+    {
+      "intent_id": "i24",
+      "placed_services": ["s3", "s4"],
+      "aggregate_latency": 50,
+      "latency_qos": 90,
+      "bandwidth_requirement": 220,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i25",
+      "placed_services": ["s1"],
+      "aggregate_latency": 30,
+      "latency_qos": 50,
+      "bandwidth_requirement": 60,
+      "bandwidth_qos": 20
+    },
+    {
+      "intent_id": "i26",
+      "placed_services": ["s2"],
+      "aggregate_latency": 30,
+      "latency_qos": 60,
+      "bandwidth_requirement": 80,
+      "bandwidth_qos": 40
+    },
+    {
+      "intent_id": "i27",
+      "placed_services": ["s3", "s4"],
+      "aggregate_latency": 50,
+      "latency_qos": 100,
+      "bandwidth_requirement": 220,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i28",
+      "placed_services": ["s5", "s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 130,
+      "bandwidth_requirement": 130,
+      "bandwidth_qos": 80
+    },
+    {
+      "intent_id": "i29",
+      "placed_services": ["s5", "s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 140,
+      "bandwidth_requirement": 130,
+      "bandwidth_qos": 70
+    },
+    {
+      "intent_id": "i30",
+      "placed_services": ["s3", "s4"],
+      "aggregate_latency": 50,
+      "latency_qos": 110,
+      "bandwidth_requirement": 220,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i31",
+      "placed_services": ["s5"],
+      "aggregate_latency": 50,
+      "latency_qos": 120,
+      "bandwidth_requirement": 40,
+      "bandwidth_qos": 60
+    },
+    {
+      "intent_id": "i32",
+      "placed_services": ["s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 150,
+      "bandwidth_requirement": 90,
+      "bandwidth_qos": 80
+    },
+    {
+      "intent_id": "i33",
+      "placed_services": ["s2", "s5"],
+      "aggregate_latency": 80,
+      "latency_qos": 130,
+      "bandwidth_requirement": 120,
+      "bandwidth_qos": 70
+    },
+    {
+      "intent_id": "i34",
+      "placed_services": ["s3", "s4"],
+      "aggregate_latency": 50,
+      "latency_qos": 90,
+      "bandwidth_requirement": 220,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i35",
+      "placed_services": ["s2", "s6"],
+      "aggregate_latency": 80,
+      "latency_qos": 140,
+      "bandwidth_requirement": 170,
+      "bandwidth_qos": 90
+    },
+    {
+      "intent_id": "i36",
+      "placed_services": ["s4", "s5"],
+      "aggregate_latency": 100,
+      "latency_qos": 120,
+      "bandwidth_requirement": 140,
+      "bandwidth_qos": 80
+    },
+    {
+      "intent_id": "i37",
+      "placed_services": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "aggregate_latency": 160,
+      "latency_qos": 250,
+      "bandwidth_requirement": 490,
+      "bandwidth_qos": 250
+    },
+    {
+      "intent_id": "i38",
+      "placed_services": ["s5", "s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 150,
+      "bandwidth_requirement": 130,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i39",
+      "placed_services": ["s3", "s4", "s5"],
+      "aggregate_latency": 100,
+      "latency_qos": 120,
+      "bandwidth_requirement": 260,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i40",
+      "placed_services": ["s2", "s6"],
+      "aggregate_latency": 80,
+      "latency_qos": 130,
+      "bandwidth_requirement": 170,
+      "bandwidth_qos": 90
+    }
+  ],
+  "rejected_intents": [],
+  "service_assignments": [
+    {
+      "service_id": "s1",
+      "node_id": "g4"
+    },
+    {
+      "service_id": "s2",
+      "node_id": "g1"
+    },
+    {
+      "service_id": "s3",
+      "node_id": "n2"
+    },
+    {
+      "service_id": "s4",
+      "node_id": "n2"
+    },
+    {
+      "service_id": "s5",
+      "node_id": "n5"
+    },
+    {
+      "service_id": "s6",
+      "node_id": "n5"
+    }
+  ],
+  "summary": {
+    "total_intents": 40,
+    "accepted_intents": 40,
+    "rejected_intents": 0,
+    "placement_rate": 100,
+    "total_aggregate_latency": 2570
+  }
+}
+
+--tentatvie 2 avec temps d'exécution
+Réfléchi pendant 46s
+
+{
+"accepted_intents": [
+{"intent_id": "i1", "placed_services": ["s1"], "aggregate_latency": 30, "latency_qos": 50, "bandwidth_requirement": 60, "bandwidth_qos": 20},
+{"intent_id": "i2", "placed_services": ["s2"], "aggregate_latency": 50, "latency_qos": 60, "bandwidth_requirement": 80, "bandwidth_qos": 40},
+{"intent_id": "i3", "placed_services": ["s3"], "aggregate_latency": 60, "latency_qos": 100, "bandwidth_requirement": 120, "bandwidth_qos": 100},
+{"intent_id": "i4", "placed_services": ["s4", "s5"], "aggregate_latency": 110, "latency_qos": 120, "bandwidth_requirement": 140, "bandwidth_qos": 90},
+{"intent_id": "i5", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_qos": 130, "bandwidth_requirement": 130, "bandwidth_qos": 80},
+{"intent_id": "i6", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_qos": 140, "bandwidth_requirement": 130, "bandwidth_qos": 70},
+{"intent_id": "i7", "placed_services": ["s3", "s4"], "aggregate_latency": 60, "latency_qos": 110, "bandwidth_requirement": 220, "bandwidth_qos": 100},
+{"intent_id": "i8", "placed_services": ["s5"], "aggregate_latency": 50, "latency_qos": 120, "bandwidth_requirement": 40, "bandwidth_qos": 60},
+{"intent_id": "i9", "placed_services": ["s3", "s4"], "aggregate_latency": 60, "latency_qos": 100, "bandwidth_requirement": 220, "bandwidth_qos": 90},
+{"intent_id": "i10", "placed_services": ["s6"], "aggregate_latency": 50, "latency_qos": 150, "bandwidth_requirement": 90, "bandwidth_qos": 80},
+{"intent_id": "i11", "placed_services": ["s2", "s5"], "aggregate_latency": 50, "latency_qos": 130, "bandwidth_requirement": 120, "bandwidth_qos": 70},
+{"intent_id": "i12", "placed_services": ["s3", "s4"], "aggregate_latency": 60, "latency_qos": 90, "bandwidth_requirement": 220, "bandwidth_qos": 100},
+{"intent_id": "i13", "placed_services": ["s2", "s6"], "aggregate_latency": 50, "latency_qos": 140, "bandwidth_requirement": 170, "bandwidth_qos": 90},
+{"intent_id": "i14", "placed_services": ["s4", "s5"], "aggregate_latency": 110, "latency_qos": 120, "bandwidth_requirement": 140, "bandwidth_qos": 80},
+{"intent_id": "i15", "placed_services": ["s1", "s2", "s3", "s4", "s5", "s6"], "aggregate_latency": 140, "latency_qos": 250, "bandwidth_requirement": 490, "bandwidth_qos": 250},
+{"intent_id": "i16", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_qos": 150, "bandwidth_requirement": 130, "bandwidth_qos": 100},
+{"intent_id": "i17", "placed_services": ["s3", "s4", "s5"], "aggregate_latency": 110, "latency_qos": 120, "bandwidth_requirement": 260, "bandwidth_qos": 100},
+{"intent_id": "i18", "placed_services": ["s2", "s6"], "aggregate_latency": 50, "latency_qos": 130, "bandwidth_requirement": 170, "bandwidth_qos": 90},
+{"intent_id": "i19", "placed_services": ["s3", "s4"], "aggregate_latency": 60, "latency_qos": 100, "bandwidth_requirement": 220, "bandwidth_qos": 80},
+{"intent_id": "i20", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_qos": 150, "bandwidth_requirement": 130, "bandwidth_qos": 100},
+{"intent_id": "i21", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_qos": 120, "bandwidth_requirement": 130, "bandwidth_qos": 70},
+{"intent_id": "i22", "placed_services": ["s3", "s4"], "aggregate_latency": 60, "latency_qos": 100, "bandwidth_requirement": 220, "bandwidth_qos": 90},
+{"intent_id": "i23", "placed_services": ["s6"], "aggregate_latency": 50, "latency_qos": 150, "bandwidth_requirement": 90, "bandwidth_qos": 80},
+{"intent_id": "i24", "placed_services": ["s3", "s4"], "aggregate_latency": 60, "latency_qos": 90, "bandwidth_requirement": 220, "bandwidth_qos": 100},
+{"intent_id": "i25", "placed_services": ["s1"], "aggregate_latency": 30, "latency_qos": 50, "bandwidth_requirement": 60, "bandwidth_qos": 20},
+{"intent_id": "i26", "placed_services": ["s2"], "aggregate_latency": 50, "latency_qos": 60, "bandwidth_requirement": 80, "bandwidth_qos": 40},
+{"intent_id": "i27", "placed_services": ["s3", "s4"], "aggregate_latency": 60, "latency_qos": 100, "bandwidth_requirement": 220, "bandwidth_qos": 100},
+{"intent_id": "i28", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_qos": 130, "bandwidth_requirement": 130, "bandwidth_qos": 80},
+{"intent_id": "i29", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_qos": 140, "bandwidth_requirement": 130, "bandwidth_qos": 70},
+{"intent_id": "i30", "placed_services": ["s3", "s4"], "aggregate_latency": 60, "latency_qos": 110, "bandwidth_requirement": 220, "bandwidth_qos": 100},
+{"intent_id": "i31", "placed_services": ["s5"], "aggregate_latency": 50, "latency_qos": 120, "bandwidth_requirement": 40, "bandwidth_qos": 60},
+{"intent_id": "i32", "placed_services": ["s6"], "aggregate_latency": 50, "latency_qos": 150, "bandwidth_requirement": 90, "bandwidth_qos": 80},
+{"intent_id": "i33", "placed_services": ["s2", "s5"], "aggregate_latency": 50, "latency_qos": 130, "bandwidth_requirement": 120, "bandwidth_qos": 70},
+{"intent_id": "i34", "placed_services": ["s3", "s4"], "aggregate_latency": 60, "latency_qos": 90, "bandwidth_requirement": 220, "bandwidth_qos": 100},
+{"intent_id": "i35", "placed_services": ["s2", "s6"], "aggregate_latency": 50, "latency_qos": 140, "bandwidth_requirement": 170, "bandwidth_qos": 90},
+{"intent_id": "i36", "placed_services": ["s4", "s5"], "aggregate_latency": 110, "latency_qos": 120, "bandwidth_requirement": 140, "bandwidth_qos": 80},
+{"intent_id": "i37", "placed_services": ["s1", "s2", "s3", "s4", "s5", "s6"], "aggregate_latency": 140, "latency_qos": 250, "bandwidth_requirement": 490, "bandwidth_qos": 250},
+{"intent_id": "i38", "placed_services": ["s5", "s6"], "aggregate_latency": 50, "latency_qos": 150, "bandwidth_requirement": 130, "bandwidth_qos": 100},
+{"intent_id": "i39", "placed_services": ["s3", "s4", "s5"], "aggregate_latency": 110, "latency_qos": 120, "bandwidth_requirement": 260, "bandwidth_qos": 100},
+{"intent_id": "i40", "placed_services": ["s2", "s6"], "aggregate_latency": 50, "latency_qos": 130, "bandwidth_requirement": 170, "bandwidth_qos": 90}
+],
+"rejected_intents": [],
+"service_assignments": [
+{"service_id": "s1", "node_id": "g1"},
+{"service_id": "s2", "node_id": "n2"},
+{"service_id": "s3", "node_id": "n3"},
+{"service_id": "s4", "node_id": "n3"},
+{"service_id": "s5", "node_id": "n2"},
+{"service_id": "s6", "node_id": "n2"}
+],
+"summary": {
+"total_intents": 40,
+"accepted_intents": 40,
+"rejected_intents": 0,
+"placement_rate": 100,
+"total_aggregate_latency": 2540
+}
+}
+
+--30 intentions
+--tentatvie 1 sans temps d'exécution
+{
+  "accepted_intents": [
+    {
+      "intent_id": "i1",
+      "placed_services": ["s1"],
+      "aggregate_latency": 30,
+      "latency_qos": 50,
+      "bandwidth_requirement": 60,
+      "bandwidth_qos": 20
+    },
+    {
+      "intent_id": "i2",
+      "placed_services": ["s2"],
+      "aggregate_latency": 50,
+      "latency_qos": 60,
+      "bandwidth_requirement": 80,
+      "bandwidth_qos": 40
+    },
+    {
+      "intent_id": "i3",
+      "placed_services": ["s3"],
+      "aggregate_latency": 50,
+      "latency_qos": 100,
+      "bandwidth_requirement": 120,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i4",
+      "placed_services": ["s4", "s5"],
+      "aggregate_latency": 100,
+      "latency_qos": 120,
+      "bandwidth_requirement": 140,
+      "bandwidth_qos": 90
+    },
+    {
+      "intent_id": "i5",
+      "placed_services": ["s5", "s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 130,
+      "bandwidth_requirement": 130,
+      "bandwidth_qos": 80
+    },
+    {
+      "intent_id": "i6",
+      "placed_services": ["s5", "s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 140,
+      "bandwidth_requirement": 130,
+      "bandwidth_qos": 70
+    },
+    {
+      "intent_id": "i7",
+      "placed_services": ["s3", "s4"],
+      "aggregate_latency": 50,
+      "latency_qos": 110,
+      "bandwidth_requirement": 220,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i9",
+      "placed_services": ["s3", "s4"],
+      "aggregate_latency": 50,
+      "latency_qos": 100,
+      "bandwidth_requirement": 220,
+      "bandwidth_qos": 90
+    },
+    {
+      "intent_id": "i10",
+      "placed_services": ["s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 150,
+      "bandwidth_requirement": 90,
+      "bandwidth_qos": 80
+    },
+    {
+      "intent_id": "i11",
+      "placed_services": ["s2", "s5"],
+      "aggregate_latency": 50,
+      "latency_qos": 130,
+      "bandwidth_requirement": 120,
+      "bandwidth_qos": 70
+    },
+    {
+      "intent_id": "i12",
+      "placed_services": ["s3", "s4"],
+      "aggregate_latency": 50,
+      "latency_qos": 90,
+      "bandwidth_requirement": 220,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i13",
+      "placed_services": ["s2", "s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 140,
+      "bandwidth_requirement": 170,
+      "bandwidth_qos": 90
+    },
+    {
+      "intent_id": "i14",
+      "placed_services": ["s4", "s5"],
+      "aggregate_latency": 100,
+      "latency_qos": 120,
+      "bandwidth_requirement": 140,
+      "bandwidth_qos": 80
+    },
+    {
+      "intent_id": "i15",
+      "placed_services": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "aggregate_latency": 130,
+      "latency_qos": 250,
+      "bandwidth_requirement": 490,
+      "bandwidth_qos": 250
+    },
+    {
+      "intent_id": "i16",
+      "placed_services": ["s5", "s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 150,
+      "bandwidth_requirement": 130,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i17",
+      "placed_services": ["s3", "s4", "s5"],
+      "aggregate_latency": 100,
+      "latency_qos": 120,
+      "bandwidth_requirement": 260,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i18",
+      "placed_services": ["s2", "s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 130,
+      "bandwidth_requirement": 170,
+      "bandwidth_qos": 90
+    },
+    {
+      "intent_id": "i19",
+      "placed_services": ["s3", "s4"],
+      "aggregate_latency": 50,
+      "latency_qos": 100,
+      "bandwidth_requirement": 220,
+      "bandwidth_qos": 80
+    },
+    {
+      "intent_id": "i20",
+      "placed_services": ["s5", "s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 150,
+      "bandwidth_requirement": 130,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i21",
+      "placed_services": ["s5", "s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 120,
+      "bandwidth_requirement": 130,
+      "bandwidth_qos": 70
+    },
+    {
+      "intent_id": "i22",
+      "placed_services": ["s3", "s4"],
+      "aggregate_latency": 50,
+      "latency_qos": 100,
+      "bandwidth_requirement": 220,
+      "bandwidth_qos": 90
+    },
+    {
+      "intent_id": "i23",
+      "placed_services": ["s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 150,
+      "bandwidth_requirement": 90,
+      "bandwidth_qos": 80
+    },
+    {
+      "intent_id": "i24",
+      "placed_services": ["s3", "s4"],
+      "aggregate_latency": 50,
+      "latency_qos": 90,
+      "bandwidth_requirement": 220,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i25",
+      "placed_services": ["s1"],
+      "aggregate_latency": 30,
+      "latency_qos": 50,
+      "bandwidth_requirement": 60,
+      "bandwidth_qos": 20
+    },
+    {
+      "intent_id": "i26",
+      "placed_services": ["s2"],
+      "aggregate_latency": 50,
+      "latency_qos": 60,
+      "bandwidth_requirement": 80,
+      "bandwidth_qos": 40
+    },
+    {
+      "intent_id": "i27",
+      "placed_services": ["s3", "s4"],
+      "aggregate_latency": 50,
+      "latency_qos": 100,
+      "bandwidth_requirement": 220,
+      "bandwidth_qos": 100
+    },
+    {
+      "intent_id": "i28",
+      "placed_services": ["s5", "s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 130,
+      "bandwidth_requirement": 130,
+      "bandwidth_qos": 80
+    },
+    {
+      "intent_id": "i29",
+      "placed_services": ["s5", "s6"],
+      "aggregate_latency": 50,
+      "latency_qos": 140,
+      "bandwidth_requirement": 130,
+      "bandwidth_qos": 70
+    },
+    {
+      "intent_id": "i30",
+      "placed_services": ["s3", "s4"],
+      "aggregate_latency": 50,
+      "latency_qos": 110,
+      "bandwidth_requirement": 220,
+      "bandwidth_qos": 100
+    }
+  ],
+  "rejected_intents": [
+    {
+      "intent_id": "i8",
+      "reason": "Bandwidth QoS violation: service s5 provides a bandwidth requirement of 40, which is below the minimum required bandwidth of 60."
+    }
+  ],
+  "service_assignments": [
+    {
+      "service_id": "s1",
+      "node_id": "g1"
+    },
+    {
+      "service_id": "s2",
+      "node_id": "n9"
+    },
+    {
+      "service_id": "s3",
+      "node_id": "n2"
+    },
+    {
+      "service_id": "s4",
+      "node_id": "n2"
+    },
+    {
+      "service_id": "s5",
+      "node_id": "n9"
+    },
+    {
+      "service_id": "s6",
+      "node_id": "n9"
+    }
+  ],
+  "summary": {
+    "total_intents": 30,
+    "accepted_intents": 29,
+    "rejected_intents": 1,
+    "placement_rate": 96.67,
+    "total_aggregate_latency": 1640
+  }
+}
+
+--tentatvie 2 avec temps d'exécution
+Réfléchi pendant 2m 7s
+
+
+
+
+{
+"accepted_intents": [
+{
+"intent_id": "i1",
+"placed_services": ["s1"],
+"aggregate_latency": 30,
+"latency_qos": 50,
+"bandwidth_requirement": 60,
+"bandwidth_qos": 20
+},
+{
+"intent_id": "i2",
+"placed_services": ["s2"],
+"aggregate_latency": 32,
+"latency_qos": 60,
+"bandwidth_requirement": 80,
+"bandwidth_qos": 40
+},
+{
+"intent_id": "i3",
+"placed_services": ["s3"],
+"aggregate_latency": 50,
+"latency_qos": 100,
+"bandwidth_requirement": 120,
+"bandwidth_qos": 100
+},
+{
+"intent_id": "i4",
+"placed_services": ["s4", "s5"],
+"aggregate_latency": 100,
+"latency_qos": 120,
+"bandwidth_requirement": 140,
+"bandwidth_qos": 90
+},
+{
+"intent_id": "i5",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_qos": 130,
+"bandwidth_requirement": 130,
+"bandwidth_qos": 80
+},
+{
+"intent_id": "i6",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_qos": 140,
+"bandwidth_requirement": 130,
+"bandwidth_qos": 70
+},
+{
+"intent_id": "i7",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_qos": 110,
+"bandwidth_requirement": 220,
+"bandwidth_qos": 100
+},
+{
+"intent_id": "i9",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_qos": 100,
+"bandwidth_requirement": 220,
+"bandwidth_qos": 90
+},
+{
+"intent_id": "i10",
+"placed_services": ["s6"],
+"aggregate_latency": 50,
+"latency_qos": 150,
+"bandwidth_requirement": 90,
+"bandwidth_qos": 80
+},
+{
+"intent_id": "i11",
+"placed_services": ["s2", "s5"],
+"aggregate_latency": 82,
+"latency_qos": 130,
+"bandwidth_requirement": 120,
+"bandwidth_qos": 70
+},
+{
+"intent_id": "i12",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_qos": 90,
+"bandwidth_requirement": 220,
+"bandwidth_qos": 100
+},
+{
+"intent_id": "i13",
+"placed_services": ["s2", "s6"],
+"aggregate_latency": 82,
+"latency_qos": 140,
+"bandwidth_requirement": 170,
+"bandwidth_qos": 90
+},
+{
+"intent_id": "i14",
+"placed_services": ["s4", "s5"],
+"aggregate_latency": 100,
+"latency_qos": 120,
+"bandwidth_requirement": 140,
+"bandwidth_qos": 80
+},
+{
+"intent_id": "i15",
+"placed_services": ["s1", "s2", "s3", "s4", "s5", "s6"],
+"aggregate_latency": 162,
+"latency_qos": 250,
+"bandwidth_requirement": 490,
+"bandwidth_qos": 250
+},
+{
+"intent_id": "i16",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_qos": 150,
+"bandwidth_requirement": 130,
+"bandwidth_qos": 100
+},
+{
+"intent_id": "i17",
+"placed_services": ["s3", "s4", "s5"],
+"aggregate_latency": 100,
+"latency_qos": 120,
+"bandwidth_requirement": 260,
+"bandwidth_qos": 100
+},
+{
+"intent_id": "i18",
+"placed_services": ["s2", "s6"],
+"aggregate_latency": 82,
+"latency_qos": 130,
+"bandwidth_requirement": 170,
+"bandwidth_qos": 90
+},
+{
+"intent_id": "i19",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_qos": 100,
+"bandwidth_requirement": 220,
+"bandwidth_qos": 80
+},
+{
+"intent_id": "i20",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_qos": 150,
+"bandwidth_requirement": 130,
+"bandwidth_qos": 100
+},
+{
+"intent_id": "i21",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_qos": 120,
+"bandwidth_requirement": 130,
+"bandwidth_qos": 70
+},
+{
+"intent_id": "i22",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_qos": 100,
+"bandwidth_requirement": 220,
+"bandwidth_qos": 90
+},
+{
+"intent_id": "i23",
+"placed_services": ["s6"],
+"aggregate_latency": 50,
+"latency_qos": 150,
+"bandwidth_requirement": 90,
+"bandwidth_qos": 80
+},
+{
+"intent_id": "i24",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_qos": 90,
+"bandwidth_requirement": 220,
+"bandwidth_qos": 100
+},
+{
+"intent_id": "i25",
+"placed_services": ["s1"],
+"aggregate_latency": 30,
+"latency_qos": 50,
+"bandwidth_requirement": 60,
+"bandwidth_qos": 20
+},
+{
+"intent_id": "i26",
+"placed_services": ["s2"],
+"aggregate_latency": 32,
+"latency_qos": 60,
+"bandwidth_requirement": 80,
+"bandwidth_qos": 40
+},
+{
+"intent_id": "i27",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_qos": 100,
+"bandwidth_requirement": 220,
+"bandwidth_qos": 100
+},
+{
+"intent_id": "i28",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_qos": 130,
+"bandwidth_requirement": 130,
+"bandwidth_qos": 80
+},
+{
+"intent_id": "i29",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_qos": 140,
+"bandwidth_requirement": 130,
+"bandwidth_qos": 70
+},
+{
+"intent_id": "i30",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_qos": 110,
+"bandwidth_requirement": 220,
+"bandwidth_qos": 100
+}
+],
+"rejected_intents": [
+{
+"intent_id": "i8",
+"reason": "Bandwidth QoS violation: the required service s5 provides a bandwidth requirement of 40, which is below the intent's minimum bandwidth QoS of 60. This intent cannot be accepted regardless of its placement."
+}
+],
+"service_assignments": [
+{
+"service_id": "s1",
+"node_id": "g1"
+},
+{
+"service_id": "s2",
+"node_id": "g3"
+},
+{
+"service_id": "s3",
+"node_id": "n2"
+},
+{
+"service_id": "s4",
+"node_id": "n2"
+},
+{
+"service_id": "s5",
+"node_id": "n5"
+},
+{
+"service_id": "s6",
+"node_id": "n5"
+}
+],
+"summary": {
+"total_intents": 30,
+"accepted_intents": 29,
+"rejected_intents": 1,
+"placement_rate": 96.67,
+"total_aggregate_latency": 1732
+}
+}
+
+
+--20 intentions
+Réfléchi pendant 1m 7s
+
+{
+"accepted_intents": [
+{
+"intent_id": "i1",
+"placed_services": ["s1"],
+"aggregate_latency": 30,
+"latency_qos": 50,
+"bandwidth_requirement": 60,
+"bandwidth_qos": 20
+},
+{
+"intent_id": "i2",
+"placed_services": ["s2"],
+"aggregate_latency": 30,
+"latency_qos": 60,
+"bandwidth_requirement": 80,
+"bandwidth_qos": 40
+},
+{
+"intent_id": "i3",
+"placed_services": ["s3"],
+"aggregate_latency": 50,
+"latency_qos": 100,
+"bandwidth_requirement": 120,
+"bandwidth_qos": 100
+},
+{
+"intent_id": "i4",
+"placed_services": ["s4", "s5"],
+"aggregate_latency": 100,
+"latency_qos": 120,
+"bandwidth_requirement": 140,
+"bandwidth_qos": 90
+},
+{
+"intent_id": "i5",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_qos": 130,
+"bandwidth_requirement": 130,
+"bandwidth_qos": 80
+},
+{
+"intent_id": "i6",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_qos": 140,
+"bandwidth_requirement": 130,
+"bandwidth_qos": 70
+},
+{
+"intent_id": "i7",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_qos": 110,
+"bandwidth_requirement": 220,
+"bandwidth_qos": 100
+},
+{
+"intent_id": "i9",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_qos": 100,
+"bandwidth_requirement": 220,
+"bandwidth_qos": 90
+},
+{
+"intent_id": "i10",
+"placed_services": ["s6"],
+"aggregate_latency": 50,
+"latency_qos": 150,
+"bandwidth_requirement": 90,
+"bandwidth_qos": 80
+},
+{
+"intent_id": "i11",
+"placed_services": ["s2", "s5"],
+"aggregate_latency": 80,
+"latency_qos": 130,
+"bandwidth_requirement": 120,
+"bandwidth_qos": 70
+},
+{
+"intent_id": "i12",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_qos": 90,
+"bandwidth_requirement": 220,
+"bandwidth_qos": 100
+},
+{
+"intent_id": "i13",
+"placed_services": ["s2", "s6"],
+"aggregate_latency": 80,
+"latency_qos": 140,
+"bandwidth_requirement": 170,
+"bandwidth_qos": 90
+},
+{
+"intent_id": "i14",
+"placed_services": ["s4", "s5"],
+"aggregate_latency": 100,
+"latency_qos": 120,
+"bandwidth_requirement": 140,
+"bandwidth_qos": 80
+},
+{
+"intent_id": "i15",
+"placed_services": ["s1", "s2", "s3", "s4", "s5", "s6"],
+"aggregate_latency": 160,
+"latency_qos": 250,
+"bandwidth_requirement": 490,
+"bandwidth_qos": 250
+},
+{
+"intent_id": "i16",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_qos": 150,
+"bandwidth_requirement": 130,
+"bandwidth_qos": 100
+},
+{
+"intent_id": "i17",
+"placed_services": ["s3", "s4", "s5"],
+"aggregate_latency": 100,
+"latency_qos": 120,
+"bandwidth_requirement": 260,
+"bandwidth_qos": 100
+},
+{
+"intent_id": "i18",
+"placed_services": ["s2", "s6"],
+"aggregate_latency": 80,
+"latency_qos": 130,
+"bandwidth_requirement": 170,
+"bandwidth_qos": 90
+},
+{
+"intent_id": "i19",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_qos": 100,
+"bandwidth_requirement": 220,
+"bandwidth_qos": 80
+},
+{
+"intent_id": "i20",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_qos": 150,
+"bandwidth_requirement": 130,
+"bandwidth_qos": 100
+}
+],
+"rejected_intents": [
+{
+"intent_id": "i8",
+"reason": "Bandwidth QoS violation: service s5 provides a bandwidth requirement of 40, which is below the intent's minimum bandwidth QoS of 60. This intent cannot be accepted regardless of its placement."
+}
+],
+"service_assignments": [
+{
+"service_id": "s1",
+"node_id": "g1"
+},
+{
+"service_id": "s2",
+"node_id": "g4"
+},
+{
+"service_id": "s3",
+"node_id": "n5"
+},
+{
+"service_id": "s4",
+"node_id": "n5"
+},
+{
+"service_id": "s5",
+"node_id": "n2"
+},
+{
+"service_id": "s6",
+"node_id": "n2"
+}
+],
+"summary": {
+"total_intents": 20,
+"accepted_intents": 19,
+"rejected_intents": 1,
+"placement_rate": 0.95,
+"total_aggregate_latency": 1260
+}
+}
+
+--10 intentions
+Réfléchi pendant 1m 4s
+
+{
+"accepted_intents": [
+{
+"intent_id": "i1",
+"placed_services": ["s1"],
+"aggregate_latency": 30,
+"latency_qos": 50,
+"bandwidth_requirement": 60,
+"bandwidth_qos": 20
+},
+{
+"intent_id": "i2",
+"placed_services": ["s2"],
+"aggregate_latency": 30,
+"latency_qos": 60,
+"bandwidth_requirement": 80,
+"bandwidth_qos": 40
+},
+{
+"intent_id": "i3",
+"placed_services": ["s3"],
+"aggregate_latency": 50,
+"latency_qos": 100,
+"bandwidth_requirement": 120,
+"bandwidth_qos": 100
+},
+{
+"intent_id": "i4",
+"placed_services": ["s4", "s5"],
+"aggregate_latency": 100,
+"latency_qos": 120,
+"bandwidth_requirement": 140,
+"bandwidth_qos": 90
+},
+{
+"intent_id": "i5",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_qos": 130,
+"bandwidth_requirement": 130,
+"bandwidth_qos": 80
+},
+{
+"intent_id": "i6",
+"placed_services": ["s5", "s6"],
+"aggregate_latency": 50,
+"latency_qos": 140,
+"bandwidth_requirement": 130,
+"bandwidth_qos": 70
+},
+{
+"intent_id": "i7",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_qos": 110,
+"bandwidth_requirement": 220,
+"bandwidth_qos": 100
+},
+{
+"intent_id": "i8",
+"placed_services": ["s5"],
+"aggregate_latency": 50,
+"latency_qos": 120,
+"bandwidth_requirement": 40,
+"bandwidth_qos": 60
+},
+{
+"intent_id": "i9",
+"placed_services": ["s3", "s4"],
+"aggregate_latency": 50,
+"latency_qos": 100,
+"bandwidth_requirement": 220,
+"bandwidth_qos": 90
+},
+{
+"intent_id": "i10",
+"placed_services": ["s6"],
+"aggregate_latency": 50,
+"latency_qos": 150,
+"bandwidth_requirement": 90,
+"bandwidth_qos": 80
+}
+],
+"rejected_intents": [],
+"service_assignments": [
+{
+"service_id": "s1",
+"node_id": "g4"
+},
+{
+"service_id": "s2",
+"node_id": "g1"
+},
+{
+"service_id": "s3",
+"node_id": "n2"
+},
+{
+"service_id": "s4",
+"node_id": "n2"
+},
+{
+"service_id": "s5",
+"node_id": "n5"
+},
+{
+"service_id": "s6",
+"node_id": "n5"
+}
+],
+"summary": {
+"total_intents": 10,
+"accepted_intents": 10,
+"rejected_intents": 0,
+"placement_rate": 100,
+"total_aggregate_latency": 510
+}
+}

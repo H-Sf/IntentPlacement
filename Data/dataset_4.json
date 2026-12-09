@@ -1,0 +1,513 @@
+{
+  "services": [
+    {
+      "id": "s1",
+      "name": "Voice_Converter",
+      "resources": { "CPU": 1, "MEM": 2, "DISK": 1, "BW": 60 }
+    },
+    {
+      "id": "s2",
+      "name": "Protocol_Converter",
+      "resources": { "CPU": 2, "MEM": 4, "DISK": 1, "BW": 80 }
+    },
+    {
+      "id": "s3",
+      "name": "AR_Generator",
+      "resources": { "CPU": 6, "MEM": 12, "DISK": 4, "BW": 120 }
+    },
+    {
+      "id": "s4",
+      "name": "Content_Displayer",
+      "resources": { "CPU": 2, "MEM": 6, "DISK": 2, "BW": 100 }
+    },
+    {
+      "id": "s5",
+      "name": "Error_Detector",
+      "resources": { "CPU": 3, "MEM": 8, "DISK": 2, "BW": 40 }
+    },
+    {
+      "id": "s6",
+      "name": "Anomaly_Analyzer",
+      "resources": { "CPU": 5, "MEM": 10, "DISK": 3, "BW": 90 }
+    }
+  ],
+
+  "nodes": [
+    {
+      "id": "g1",
+      "type": "gateway",
+      "capacity": { "CPU": 2, "MEM": 4, "DISK": 2, "BW": 100 }
+    },
+    {
+      "id": "g2",
+      "type": "gateway",
+      "capacity": { "CPU": 2, "MEM": 3, "DISK": 1, "BW": 80 }
+    },
+    {
+      "id": "g3",
+      "type": "gateway",
+      "capacity": { "CPU": 3, "MEM": 5, "DISK": 2, "BW": 120 }
+    },
+    {
+      "id": "g4",
+      "type": "gateway",
+      "capacity": { "CPU": 2, "MEM": 4, "DISK": 2, "BW": 90 }
+    },
+    {
+      "id": "g5",
+      "type": "gateway",
+      "capacity": { "CPU": 2, "MEM": 3, "DISK": 1, "BW": 80 }
+    },
+    {
+      "id": "n1",
+      "type": "computing",
+      "capacity": { "CPU": 8, "MEM": 16, "DISK": 15, "BW": 150 }
+    },
+    {
+      "id": "n2",
+      "type": "computing",
+      "capacity": { "CPU": 12, "MEM": 24, "DISK": 25, "BW": 250 }
+    },
+    {
+      "id": "n3",
+      "type": "computing",
+      "capacity": { "CPU": 16, "MEM": 32, "DISK": 30, "BW": 300 }
+    },
+    {
+      "id": "n4",
+      "type": "computing",
+      "capacity": { "CPU": 10, "MEM": 20, "DISK": 20, "BW": 200 }
+    },
+    {
+      "id": "n5",
+      "type": "computing",
+      "capacity": { "CPU": 14, "MEM": 28, "DISK": 25, "BW": 220 }
+    },
+    {
+      "id": "n6",
+      "type": "computing",
+      "capacity": { "CPU": 18, "MEM": 36, "DISK": 35, "BW": 280 }
+    },
+    {
+      "id": "n7",
+      "type": "computing",
+      "capacity": { "CPU": 20, "MEM": 40, "DISK": 40, "BW": 300 }
+    },
+    {
+      "id": "n8",
+      "type": "computing",
+      "capacity": { "CPU": 8, "MEM": 16, "DISK": 15, "BW": 150 }
+    },
+    {
+      "id": "n9",
+      "type": "computing",
+      "capacity": { "CPU": 12, "MEM": 24, "DISK": 25, "BW": 250 }
+    },
+    {
+      "id": "n10",
+      "type": "computing",
+      "capacity": { "CPU": 16, "MEM": 32, "DISK": 30, "BW": 300 }
+    },
+    {
+      "id": "n11",
+      "type": "computing",
+      "capacity": { "CPU": 10, "MEM": 20, "DISK": 20, "BW": 200 }
+    },
+    {
+      "id": "n12",
+      "type": "computing",
+      "capacity": { "CPU": 14, "MEM": 28, "DISK": 25, "BW": 220 }
+    },
+    {
+      "id": "n13",
+      "type": "computing",
+      "capacity": { "CPU": 18, "MEM": 36, "DISK": 35, "BW": 280 }
+    },
+    {
+      "id": "n14",
+      "type": "computing",
+      "capacity": { "CPU": 20, "MEM": 40, "DISK": 40, "BW": 300 }
+    },
+    {
+      "id": "n15",
+      "type": "computing",
+      "capacity": { "CPU": 16, "MEM": 32, "DISK": 30, "BW": 250 }
+    }
+  ],
+
+  "latency": {
+    "g1": [30],
+    "g2": [35],
+    "g3": [32],
+    "g4": [30],
+    "g5": [35],
+    "n1": [45],
+    "n2": [50],
+    "n3": [60],
+    "n4": [55],
+    "n5": [50],
+    "n6": [60],
+    "n7": [65],
+    "n8": [45],
+    "n9": [50],
+    "n10": [60],
+    "n11": [55],
+    "n12": [50],
+    "n13": [60],
+    "n14": [65],
+    "n15": [60]
+  },
+  
+"intentions": [
+  {
+    "id": "i1",
+    "description": "How do I safely replace the power unit of machine X?",
+    "services": ["s1"],
+    "SLO": { "latency": 50, "bandwidth": 20 },
+    "profile_id": "P3_critical_safety"
+  },
+  {
+    "id": "i2",
+    "description": "Retrieve the operational status of machine X.",
+    "services": ["s2"],
+    "SLO": { "latency": 60, "bandwidth": 40 },
+    "profile_id": "P2_voice_to_instructions"
+  },
+  {
+    "id": "i3",
+    "description": "Show me the AR sequence for power unit assembly.",
+    "services": ["s3"],
+    "SLO": { "latency": 100, "bandwidth": 100 },
+    "profile_id": "P6_smooth_rich_ar"
+  },
+  {
+    "id": "i4",
+    "description": "Highlight errors during assembly.",
+    "services": ["s4", "s5"],
+    "SLO": { "latency": 120, "bandwidth": 90 },
+    "profile_id": "P7_contextual_adaptive_instructions"
+  },
+  {
+    "id": "i5",
+    "description": "Check motor temperature anomalies.",
+    "services": ["s5", "s6"],
+    "SLO": { "latency": 130, "bandwidth": 80 },
+    "profile_id": "P4_edge_local_processing"
+  },
+  {
+    "id": "i6",
+    "description": "Verify lubrication of moving parts.",
+    "services": ["s5", "s6"],
+    "SLO": { "latency": 140, "bandwidth": 70 },
+    "profile_id": "P4_edge_local_processing"
+  },
+  {
+    "id": "i7",
+    "description": "Display AR instructions for belt replacement.",
+    "services": ["s3", "s4"],
+    "SLO": { "latency": 110, "bandwidth": 100 },
+    "profile_id": "P6_smooth_rich_ar"
+  },
+  {
+    "id": "i8",
+    "description": "Detect wear or damage on conveyor belt.",
+    "services": ["s5"],
+    "SLO": { "latency": 120, "bandwidth": 60 },
+    "profile_id": "P4_edge_local_processing"
+  },
+  {
+    "id": "i9",
+    "description": "Provide AR guidance for gear alignment.",
+    "services": ["s3", "s4"],
+    "SLO": { "latency": 100, "bandwidth": 90 },
+    "profile_id": "P6_smooth_rich_ar"
+  },
+  {
+    "id": "i10",
+    "description": "Analyze vibration data for abnormal patterns.",
+    "services": ["s6"],
+    "SLO": { "latency": 150, "bandwidth": 80 },
+    "profile_id": "P4_edge_local_processing"
+  },
+  {
+    "id": "i11",
+    "description": "Check electrical connections and signal integrity.",
+    "services": ["s2", "s5"],
+    "SLO": { "latency": 130, "bandwidth": 70 },
+    "profile_id": "P7_contextual_adaptive_instructions"
+  },
+  {
+    "id": "i12",
+    "description": "Display AR safety overlay before powering machine.",
+    "services": ["s3", "s4"],
+    "SLO": { "latency": 90, "bandwidth": 100 },
+    "profile_id": "P3_critical_safety"
+  },
+  {
+    "id": "i13",
+    "description": "Monitor real-time temperature and current sensors.",
+    "services": ["s2", "s6"],
+    "SLO": { "latency": 140, "bandwidth": 90 },
+    "profile_id": "P4_edge_local_processing"
+  },
+  {
+    "id": "i14",
+    "description": "Detect errors in completed assembly sequence.",
+    "services": ["s4", "s5"],
+    "SLO": { "latency": 120, "bandwidth": 80 },
+    "profile_id": "P7_contextual_adaptive_instructions"
+  },
+  {
+    "id": "i15",
+    "description": "Perform full diagnostics after maintenance.",
+    "services": ["s1", "s2", "s3", "s4", "s5", "s6"],
+    "SLO": { "latency": 250, "bandwidth": 250 },
+    "profile_id": "P9_consistency_integrity"
+  },
+  {
+    "id": "i16",
+    "description": "Generate predictive maintenance alerts for high-risk components.",
+    "services": ["s5", "s6"],
+    "SLO": { "latency": 150, "bandwidth": 100 },
+    "profile_id": "P7_contextual_adaptive_instructions"
+  },
+  {
+    "id": "i17",
+    "description": "Provide AR guidance for troubleshooting detected faults.",
+    "services": ["s3", "s4", "s5"],
+    "SLO": { "latency": 120, "bandwidth": 100 },
+    "profile_id": "P6_smooth_rich_ar"
+  },
+  {
+    "id": "i18",
+    "description": "Verify post-maintenance operational efficiency.",
+    "services": ["s2", "s6"],
+    "SLO": { "latency": 130, "bandwidth": 90 },
+    "profile_id": "P7_contextual_adaptive_instructions"
+  },
+  {
+    "id": "i19",
+    "description": "Display AR summary of completed maintenance steps.",
+    "services": ["s3", "s4"],
+    "SLO": { "latency": 100, "bandwidth": 80 },
+    "profile_id": "P6_smooth_rich_ar"
+  },
+  {
+    "id": "i20",
+    "description": "Alert technician of components needing attention before next scheduled maintenance.",
+    "services": ["s5", "s6"],
+    "SLO": { "latency": 150, "bandwidth": 100 },
+    "profile_id": "P7_contextual_adaptive_instructions"
+  },
+  {
+    "id": "i21",
+    "description": "Check conveyor belt tension and alignment.",
+    "services": ["s5", "s6"],
+    "SLO": { "latency": 120, "bandwidth": 70 },
+    "profile_id": "P4_edge_local_processing"
+  },
+  {
+    "id": "i22",
+    "description": "Show AR overlay for fan assembly procedure.",
+    "services": ["s3", "s4"],
+    "SLO": { "latency": 100, "bandwidth": 90 },
+    "profile_id": "P6_smooth_rich_ar"
+  },
+  {
+    "id": "i23",
+    "description": "Analyze fan vibrations for abnormal patterns.",
+    "services": ["s6"],
+    "SLO": { "latency": 150, "bandwidth": 80 },
+    "profile_id": "P4_edge_local_processing"
+  },
+  {
+    "id": "i24",
+    "description": "Display AR safety instructions for hazardous areas.",
+    "services": ["s3", "s4"],
+    "SLO": { "latency": 90, "bandwidth": 100 },
+    "profile_id": "P3_critical_safety"
+  },
+  {
+    "id": "i25",
+    "description": "Capture voice commands for multi-step maintenance tasks.",
+    "services": ["s1"],
+    "SLO": { "latency": 50, "bandwidth": 20 },
+    "profile_id": "P1_voice_ar_light"
+  },
+  {
+    "id": "i26",
+    "description": "Retrieve logs of recent machine errors.",
+    "services": ["s2"],
+    "SLO": { "latency": 60, "bandwidth": 40 },
+    "profile_id": "P2_voice_to_instructions"
+  },
+  {
+    "id": "i27",
+    "description": "Provide AR instructions for valve replacement.",
+    "services": ["s3", "s4"],
+    "SLO": { "latency": 100, "bandwidth": 100 },
+    "profile_id": "P6_smooth_rich_ar"
+  },
+  {
+    "id": "i28",
+    "description": "Detect leaks in hydraulic system.",
+    "services": ["s5", "s6"],
+    "SLO": { "latency": 130, "bandwidth": 80 },
+    "profile_id": "P4_edge_local_processing"
+  },
+  {
+    "id": "i29",
+    "description": "Check pressure levels in pipelines.",
+    "services": ["s5", "s6"],
+    "SLO": { "latency": 140, "bandwidth": 70 },
+    "profile_id": "P4_edge_local_processing"
+  },
+  {
+    "id": "i30",
+    "description": "Display AR guidance for gearbox inspection.",
+    "services": ["s3", "s4"],
+    "SLO": { "latency": 110, "bandwidth": 100 },
+    "profile_id": "P6_smooth_rich_ar"
+  },
+  {
+    "id": "i31",
+    "description": "Detect wear or damage on gearbox teeth.",
+    "services": ["s5"],
+    "SLO": { "latency": 120, "bandwidth": 60 },
+    "profile_id": "P4_edge_local_processing"
+  },
+  {
+    "id": "i32",
+    "description": "Analyze motor load and vibrations.",
+    "services": ["s6"],
+    "SLO": { "latency": 150, "bandwidth": 80 },
+    "profile_id": "P7_contextual_adaptive_instructions"
+  },
+  {
+    "id": "i33",
+    "description": "Verify electrical cable connections.",
+    "services": ["s2", "s5"],
+    "SLO": { "latency": 130, "bandwidth": 70 },
+    "profile_id": "P7_contextual_adaptive_instructions"
+  },
+  {
+    "id": "i34",
+    "description": "Display AR overlay for safety before reactivating machine.",
+    "services": ["s3", "s4"],
+    "SLO": { "latency": 90, "bandwidth": 100 },
+    "profile_id": "P3_critical_safety"
+  },
+  {
+    "id": "i35",
+    "description": "Monitor sensors for temperature, pressure, and vibration.",
+    "services": ["s2", "s6"],
+    "SLO": { "latency": 140, "bandwidth": 90 },
+    "profile_id": "P4_edge_local_processing"
+  },
+  {
+    "id": "i36",
+    "description": "Detect inconsistencies in assembly process.",
+    "services": ["s4", "s5"],
+    "SLO": { "latency": 120, "bandwidth": 80 },
+    "profile_id": "P7_contextual_adaptive_instructions"
+  },
+  {
+    "id": "i37",
+    "description": "Perform full system diagnostics after maintenance.",
+    "services": ["s1", "s2", "s3", "s4", "s5", "s6"],
+    "SLO": { "latency": 250, "bandwidth": 250 },
+    "profile_id": "P9_consistency_integrity"
+  },
+  {
+    "id": "i38",
+    "description": "Generate predictive alerts for high-risk components.",
+    "services": ["s5", "s6"],
+    "SLO": { "latency": 150, "bandwidth": 100 },
+    "profile_id": "P7_contextual_adaptive_instructions"
+  },
+  {
+    "id": "i39",
+    "description": "Provide AR guidance for troubleshooting faults.",
+    "services": ["s3", "s4", "s5"],
+    "SLO": { "latency": 120, "bandwidth": 100 },
+    "profile_id": "P6_smooth_rich_ar"
+  },
+  {
+    "id": "i40",
+    "description": "Verify post-maintenance efficiency.",
+    "services": ["s2", "s6"],
+    "SLO": { "latency": 130, "bandwidth": 90 },
+    "profile_id": "P7_contextual_adaptive_instructions"
+  },
+  {
+    "id": "i41",
+    "description": "Display AR summary of all maintenance steps.",
+    "services": ["s3", "s4"],
+    "SLO": { "latency": 100, "bandwidth": 80 },
+    "profile_id": "P6_smooth_rich_ar"
+  },
+  {
+    "id": "i42",
+    "description": "Alert technician of components needing attention.",
+    "services": ["s5", "s6"],
+    "SLO": { "latency": 150, "bandwidth": 100 },
+    "profile_id": "P7_contextual_adaptive_instructions"
+  },
+  {
+    "id": "i43",
+    "description": "Capture video for quality assurance review.",
+    "services": ["s1", "s3"],
+    "SLO": { "latency": 100, "bandwidth": 120 },
+    "profile_id": "P5_multiuser_high_throughput"
+  },
+  {
+    "id": "i44",
+    "description": "Retrieve historical fault data for trend analysis.",
+    "services": ["s2", "s6"],
+    "SLO": { "latency": 140, "bandwidth": 90 },
+    "profile_id": "P7_contextual_adaptive_instructions"
+  },
+  {
+    "id": "i45",
+    "description": "Display AR guidance for motor replacement.",
+    "services": ["s3", "s4"],
+    "SLO": { "latency": 100, "bandwidth": 100 },
+    "profile_id": "P6_smooth_rich_ar"
+  },
+  {
+    "id": "i46",
+    "description": "Detect anomalies in motor current and vibration.",
+    "services": ["s5", "s6"],
+    "SLO": { "latency": 150, "bandwidth": 90 },
+    "profile_id": "P4_edge_local_processing"
+  },
+  {
+    "id": "i47",
+    "description": "Verify alignment of all mechanical assemblies.",
+    "services": ["s4", "s5"],
+    "SLO": { "latency": 120, "bandwidth": 80 },
+    "profile_id": "P7_contextual_adaptive_instructions"
+  },
+  {
+    "id": "i48",
+    "description": "Perform final system check before operation.",
+    "services": ["s1", "s2", "s3", "s4", "s5", "s6"],
+    "SLO": { "latency": 250, "bandwidth": 250 },
+    "profile_id": "P3_critical_safety"
+  },
+  {
+    "id": "i49",
+    "description": "Generate maintenance report and store for records.",
+    "services": ["s2", "s3", "s4"],
+    "SLO": { "latency": 100, "bandwidth": 80 },
+    "profile_id": "P7_contextual_adaptive_instructions"
+  },
+  {
+    "id": "i50",
+    "description": "Send alerts for components due for next maintenance cycle.",
+    "services": ["s5", "s6"],
+    "SLO": { "latency": 150, "bandwidth": 100 },
+    "profile_id": "P7_contextual_adaptive_instructions"
+  }
+]
+}

@@ -1,0 +1,2071 @@
+{
+  "lambda": 0.5,
+  "provider": "Gemini",
+  "model": "gemini-3.5-flash-lite",
+  "n_intents": 30,
+  "invalid_intents": [],
+  "unknown_profile": [],
+  "candidates": [
+    {
+      "iteration": 0,
+      "placed": [
+        "i13",
+        "i14",
+        "i26",
+        "i27",
+        "i28",
+        "i29",
+        "i30"
+      ],
+      "unplaced": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6",
+        "i7",
+        "i8",
+        "i9",
+        "i10",
+        "i11",
+        "i12",
+        "i16",
+        "i17",
+        "i18",
+        "i19",
+        "i20",
+        "i23",
+        "i15",
+        "i21",
+        "i22",
+        "i24",
+        "i25"
+      ],
+      "levels": {
+        "i1": 0,
+        "i2": 0,
+        "i3": 0,
+        "i4": 0,
+        "i5": 0,
+        "i6": 0,
+        "i7": 0,
+        "i8": 0,
+        "i9": 0,
+        "i10": 0,
+        "i11": 0,
+        "i12": 0,
+        "i13": 0,
+        "i14": 0,
+        "i15": 0,
+        "i16": 0,
+        "i17": 0,
+        "i18": 0,
+        "i19": 0,
+        "i20": 0,
+        "i21": 0,
+        "i22": 0,
+        "i23": 0,
+        "i24": 0,
+        "i25": 0,
+        "i26": 0,
+        "i27": 0,
+        "i28": 0,
+        "i29": 0,
+        "i30": 0
+      },
+      "dims": {
+        "i1": [],
+        "i2": [],
+        "i3": [],
+        "i4": [],
+        "i5": [],
+        "i6": [],
+        "i7": [],
+        "i8": [],
+        "i9": [],
+        "i10": [],
+        "i11": [],
+        "i12": [],
+        "i13": [],
+        "i14": [],
+        "i15": [],
+        "i16": [],
+        "i17": [],
+        "i18": [],
+        "i19": [],
+        "i20": [],
+        "i21": [],
+        "i22": [],
+        "i23": [],
+        "i24": [],
+        "i25": [],
+        "i26": [],
+        "i27": [],
+        "i28": [],
+        "i29": [],
+        "i30": []
+      },
+      "thresholds": {
+        "i1": {
+          "latency": 30,
+          "bandwidth": 90
+        },
+        "i2": {
+          "latency": 30,
+          "bandwidth": 90
+        },
+        "i3": {
+          "latency": 30,
+          "bandwidth": 90
+        },
+        "i4": {
+          "latency": 35,
+          "bandwidth": 120
+        },
+        "i5": {
+          "latency": 35,
+          "bandwidth": 120
+        },
+        "i6": {
+          "latency": 25
+        },
+        "i7": {
+          "latency": 25
+        },
+        "i8": {
+          "latency": 30
+        },
+        "i9": {
+          "latency": 30
+        },
+        "i10": {
+          "latency": 40,
+          "bandwidth": 250
+        },
+        "i11": {
+          "latency": 40,
+          "bandwidth": 250
+        },
+        "i12": {
+          "latency": 40,
+          "bandwidth": 250
+        },
+        "i13": {
+          "latency": 50,
+          "bandwidth": 210
+        },
+        "i14": {
+          "latency": 50,
+          "bandwidth": 210
+        },
+        "i15": {
+          "latency": 50,
+          "bandwidth": 150
+        },
+        "i16": {
+          "latency": 50,
+          "bandwidth": 150
+        },
+        "i17": {
+          "latency": 50,
+          "bandwidth": 150
+        },
+        "i18": {
+          "latency": 40
+        },
+        "i19": {
+          "latency": 40
+        },
+        "i20": {
+          "latency": 40
+        },
+        "i21": {
+          "latency": 45
+        },
+        "i22": {
+          "latency": 45
+        },
+        "i23": {
+          "latency": 30
+        },
+        "i24": {
+          "latency": 45
+        },
+        "i25": {
+          "latency": 45
+        },
+        "i26": {
+          "latency": 65,
+          "bandwidth": 60
+        },
+        "i27": {
+          "latency": 65,
+          "bandwidth": 60
+        },
+        "i28": {
+          "latency": 70,
+          "bandwidth": 100
+        },
+        "i29": {},
+        "i30": {}
+      },
+      "assignment": {
+        "s1": "n6",
+        "s2": "n6",
+        "s3": "n5",
+        "s4": "n5",
+        "s5": "n6",
+        "s6": "n6"
+      },
+      "solver_status": "Optimal",
+      "total_latency": 420.0,
+      "score": 7.0
+    },
+    {
+      "iteration": 1,
+      "placed": [
+        "i13",
+        "i14",
+        "i22",
+        "i24",
+        "i26",
+        "i27",
+        "i28",
+        "i29",
+        "i30"
+      ],
+      "unplaced": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6",
+        "i7",
+        "i8",
+        "i9",
+        "i10",
+        "i12",
+        "i16",
+        "i17",
+        "i23",
+        "i11",
+        "i15",
+        "i18",
+        "i19",
+        "i20",
+        "i21",
+        "i25"
+      ],
+      "levels": {
+        "i1": 1,
+        "i2": 1,
+        "i3": 1,
+        "i4": 1,
+        "i5": 1,
+        "i6": 1,
+        "i7": 1,
+        "i8": 1,
+        "i9": 1,
+        "i10": 1,
+        "i11": 1,
+        "i12": 1,
+        "i13": 0,
+        "i14": 0,
+        "i15": 1,
+        "i16": 1,
+        "i17": 1,
+        "i18": 1,
+        "i19": 1,
+        "i20": 1,
+        "i21": 1,
+        "i22": 1,
+        "i23": 1,
+        "i24": 1,
+        "i25": 1,
+        "i26": 0,
+        "i27": 0,
+        "i28": 0,
+        "i29": 0,
+        "i30": 0
+      },
+      "dims": {
+        "i1": [
+          "latency"
+        ],
+        "i2": [
+          "bandwidth"
+        ],
+        "i3": [
+          "bandwidth"
+        ],
+        "i4": [
+          "latency"
+        ],
+        "i5": [
+          "latency"
+        ],
+        "i6": [
+          "latency"
+        ],
+        "i7": [
+          "latency"
+        ],
+        "i8": [
+          "latency"
+        ],
+        "i9": [
+          "latency"
+        ],
+        "i10": [
+          "latency"
+        ],
+        "i11": [
+          "latency"
+        ],
+        "i12": [
+          "latency"
+        ],
+        "i13": [],
+        "i14": [],
+        "i15": [
+          "latency"
+        ],
+        "i16": [
+          "bandwidth"
+        ],
+        "i17": [
+          "bandwidth"
+        ],
+        "i18": [
+          "latency"
+        ],
+        "i19": [
+          "latency"
+        ],
+        "i20": [
+          "latency"
+        ],
+        "i21": [
+          "latency"
+        ],
+        "i22": [
+          "latency"
+        ],
+        "i23": [
+          "latency"
+        ],
+        "i24": [
+          "latency"
+        ],
+        "i25": [
+          "latency"
+        ],
+        "i26": [],
+        "i27": [],
+        "i28": [],
+        "i29": [],
+        "i30": []
+      },
+      "thresholds": {
+        "i1": {
+          "latency": 36,
+          "bandwidth": 90
+        },
+        "i2": {
+          "latency": 30,
+          "bandwidth": 72
+        },
+        "i3": {
+          "latency": 30,
+          "bandwidth": 72
+        },
+        "i4": {
+          "latency": 42,
+          "bandwidth": 120
+        },
+        "i5": {
+          "latency": 42,
+          "bandwidth": 120
+        },
+        "i6": {
+          "latency": 30
+        },
+        "i7": {
+          "latency": 30
+        },
+        "i8": {
+          "latency": 36
+        },
+        "i9": {
+          "latency": 36
+        },
+        "i10": {
+          "latency": 48,
+          "bandwidth": 250
+        },
+        "i11": {
+          "latency": 48,
+          "bandwidth": 250
+        },
+        "i12": {
+          "latency": 48,
+          "bandwidth": 250
+        },
+        "i13": {
+          "latency": 50,
+          "bandwidth": 210
+        },
+        "i14": {
+          "latency": 50,
+          "bandwidth": 210
+        },
+        "i15": {
+          "latency": 58,
+          "bandwidth": 150
+        },
+        "i16": {
+          "latency": 50,
+          "bandwidth": 135
+        },
+        "i17": {
+          "latency": 50,
+          "bandwidth": 135
+        },
+        "i18": {
+          "latency": 46
+        },
+        "i19": {
+          "latency": 46
+        },
+        "i20": {
+          "latency": 46
+        },
+        "i21": {
+          "latency": 52
+        },
+        "i22": {
+          "latency": 52
+        },
+        "i23": {
+          "latency": 36
+        },
+        "i24": {
+          "latency": 52
+        },
+        "i25": {
+          "latency": 52
+        },
+        "i26": {
+          "latency": 65,
+          "bandwidth": 60
+        },
+        "i27": {
+          "latency": 65,
+          "bandwidth": 60
+        },
+        "i28": {
+          "latency": 70,
+          "bandwidth": 100
+        },
+        "i29": {},
+        "i30": {}
+      },
+      "assignment": {
+        "s1": "n9",
+        "s2": "n9",
+        "s3": "n2",
+        "s4": "n2",
+        "s5": "n1",
+        "s6": "n9"
+      },
+      "solver_status": "Optimal",
+      "total_latency": 590.0,
+      "score": 8.625
+    },
+    {
+      "iteration": 2,
+      "placed": [
+        "i2",
+        "i3",
+        "i13",
+        "i14",
+        "i20",
+        "i22",
+        "i26",
+        "i27",
+        "i28",
+        "i29",
+        "i30"
+      ],
+      "unplaced": [
+        "i1",
+        "i6",
+        "i7",
+        "i8",
+        "i9",
+        "i16",
+        "i17",
+        "i23",
+        "i4",
+        "i5",
+        "i10",
+        "i11",
+        "i12",
+        "i15",
+        "i18",
+        "i19",
+        "i21",
+        "i24",
+        "i25"
+      ],
+      "levels": {
+        "i1": 2,
+        "i2": 2,
+        "i3": 2,
+        "i4": 2,
+        "i5": 2,
+        "i6": 1,
+        "i7": 1,
+        "i8": 2,
+        "i9": 2,
+        "i10": 2,
+        "i11": 2,
+        "i12": 2,
+        "i13": 0,
+        "i14": 0,
+        "i15": 2,
+        "i16": 2,
+        "i17": 2,
+        "i18": 2,
+        "i19": 2,
+        "i20": 2,
+        "i21": 2,
+        "i22": 1,
+        "i23": 2,
+        "i24": 1,
+        "i25": 2,
+        "i26": 0,
+        "i27": 0,
+        "i28": 0,
+        "i29": 0,
+        "i30": 0
+      },
+      "dims": {
+        "i1": [
+          "latency"
+        ],
+        "i2": [
+          "bandwidth"
+        ],
+        "i3": [
+          "bandwidth"
+        ],
+        "i4": [
+          "latency"
+        ],
+        "i5": [
+          "latency"
+        ],
+        "i6": [
+          "latency"
+        ],
+        "i7": [
+          "latency"
+        ],
+        "i8": [
+          "latency"
+        ],
+        "i9": [
+          "latency"
+        ],
+        "i10": [
+          "bandwidth",
+          "latency"
+        ],
+        "i11": [
+          "latency"
+        ],
+        "i12": [
+          "bandwidth",
+          "latency"
+        ],
+        "i13": [],
+        "i14": [],
+        "i15": [
+          "latency"
+        ],
+        "i16": [
+          "bandwidth"
+        ],
+        "i17": [
+          "bandwidth"
+        ],
+        "i18": [
+          "latency"
+        ],
+        "i19": [
+          "latency"
+        ],
+        "i20": [
+          "latency"
+        ],
+        "i21": [
+          "latency"
+        ],
+        "i22": [
+          "latency"
+        ],
+        "i23": [
+          "latency"
+        ],
+        "i24": [
+          "latency"
+        ],
+        "i25": [
+          "latency"
+        ],
+        "i26": [],
+        "i27": [],
+        "i28": [],
+        "i29": [],
+        "i30": []
+      },
+      "thresholds": {
+        "i1": {
+          "latency": 42,
+          "bandwidth": 90
+        },
+        "i2": {
+          "latency": 30,
+          "bandwidth": 54
+        },
+        "i3": {
+          "latency": 30,
+          "bandwidth": 54
+        },
+        "i4": {
+          "latency": 49,
+          "bandwidth": 120
+        },
+        "i5": {
+          "latency": 49,
+          "bandwidth": 120
+        },
+        "i6": {
+          "latency": 30
+        },
+        "i7": {
+          "latency": 30
+        },
+        "i8": {
+          "latency": 42
+        },
+        "i9": {
+          "latency": 42
+        },
+        "i10": {
+          "latency": 56,
+          "bandwidth": 150
+        },
+        "i11": {
+          "latency": 56,
+          "bandwidth": 250
+        },
+        "i12": {
+          "latency": 56,
+          "bandwidth": 150
+        },
+        "i13": {
+          "latency": 50,
+          "bandwidth": 210
+        },
+        "i14": {
+          "latency": 50,
+          "bandwidth": 210
+        },
+        "i15": {
+          "latency": 65,
+          "bandwidth": 150
+        },
+        "i16": {
+          "latency": 50,
+          "bandwidth": 120
+        },
+        "i17": {
+          "latency": 50,
+          "bandwidth": 120
+        },
+        "i18": {
+          "latency": 52
+        },
+        "i19": {
+          "latency": 52
+        },
+        "i20": {
+          "latency": 52
+        },
+        "i21": {
+          "latency": 59
+        },
+        "i22": {
+          "latency": 52
+        },
+        "i23": {
+          "latency": 42
+        },
+        "i24": {
+          "latency": 52
+        },
+        "i25": {
+          "latency": 59
+        },
+        "i26": {
+          "latency": 65,
+          "bandwidth": 60
+        },
+        "i27": {
+          "latency": 65,
+          "bandwidth": 60
+        },
+        "i28": {
+          "latency": 70,
+          "bandwidth": 100
+        },
+        "i29": {},
+        "i30": {}
+      },
+      "assignment": {
+        "s1": "g1",
+        "s2": "n12",
+        "s3": "n9",
+        "s4": "n9",
+        "s5": "n12",
+        "s6": "n12"
+      },
+      "solver_status": "Optimal",
+      "total_latency": 590.0,
+      "score": 9.4375
+    }
+  ],
+  "baseline": {
+    "iteration": 0,
+    "placed": [
+      "i13",
+      "i14",
+      "i26",
+      "i27",
+      "i28",
+      "i29",
+      "i30"
+    ],
+    "unplaced": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8",
+      "i9",
+      "i10",
+      "i11",
+      "i12",
+      "i16",
+      "i17",
+      "i18",
+      "i19",
+      "i20",
+      "i23",
+      "i15",
+      "i21",
+      "i22",
+      "i24",
+      "i25"
+    ],
+    "levels": {
+      "i1": 0,
+      "i2": 0,
+      "i3": 0,
+      "i4": 0,
+      "i5": 0,
+      "i6": 0,
+      "i7": 0,
+      "i8": 0,
+      "i9": 0,
+      "i10": 0,
+      "i11": 0,
+      "i12": 0,
+      "i13": 0,
+      "i14": 0,
+      "i15": 0,
+      "i16": 0,
+      "i17": 0,
+      "i18": 0,
+      "i19": 0,
+      "i20": 0,
+      "i21": 0,
+      "i22": 0,
+      "i23": 0,
+      "i24": 0,
+      "i25": 0,
+      "i26": 0,
+      "i27": 0,
+      "i28": 0,
+      "i29": 0,
+      "i30": 0
+    },
+    "dims": {
+      "i1": [],
+      "i2": [],
+      "i3": [],
+      "i4": [],
+      "i5": [],
+      "i6": [],
+      "i7": [],
+      "i8": [],
+      "i9": [],
+      "i10": [],
+      "i11": [],
+      "i12": [],
+      "i13": [],
+      "i14": [],
+      "i15": [],
+      "i16": [],
+      "i17": [],
+      "i18": [],
+      "i19": [],
+      "i20": [],
+      "i21": [],
+      "i22": [],
+      "i23": [],
+      "i24": [],
+      "i25": [],
+      "i26": [],
+      "i27": [],
+      "i28": [],
+      "i29": [],
+      "i30": []
+    },
+    "thresholds": {
+      "i1": {
+        "latency": 30,
+        "bandwidth": 90
+      },
+      "i2": {
+        "latency": 30,
+        "bandwidth": 90
+      },
+      "i3": {
+        "latency": 30,
+        "bandwidth": 90
+      },
+      "i4": {
+        "latency": 35,
+        "bandwidth": 120
+      },
+      "i5": {
+        "latency": 35,
+        "bandwidth": 120
+      },
+      "i6": {
+        "latency": 25
+      },
+      "i7": {
+        "latency": 25
+      },
+      "i8": {
+        "latency": 30
+      },
+      "i9": {
+        "latency": 30
+      },
+      "i10": {
+        "latency": 40,
+        "bandwidth": 250
+      },
+      "i11": {
+        "latency": 40,
+        "bandwidth": 250
+      },
+      "i12": {
+        "latency": 40,
+        "bandwidth": 250
+      },
+      "i13": {
+        "latency": 50,
+        "bandwidth": 210
+      },
+      "i14": {
+        "latency": 50,
+        "bandwidth": 210
+      },
+      "i15": {
+        "latency": 50,
+        "bandwidth": 150
+      },
+      "i16": {
+        "latency": 50,
+        "bandwidth": 150
+      },
+      "i17": {
+        "latency": 50,
+        "bandwidth": 150
+      },
+      "i18": {
+        "latency": 40
+      },
+      "i19": {
+        "latency": 40
+      },
+      "i20": {
+        "latency": 40
+      },
+      "i21": {
+        "latency": 45
+      },
+      "i22": {
+        "latency": 45
+      },
+      "i23": {
+        "latency": 30
+      },
+      "i24": {
+        "latency": 45
+      },
+      "i25": {
+        "latency": 45
+      },
+      "i26": {
+        "latency": 65,
+        "bandwidth": 60
+      },
+      "i27": {
+        "latency": 65,
+        "bandwidth": 60
+      },
+      "i28": {
+        "latency": 70,
+        "bandwidth": 100
+      },
+      "i29": {},
+      "i30": {}
+    },
+    "assignment": {
+      "s1": "n6",
+      "s2": "n6",
+      "s3": "n5",
+      "s4": "n5",
+      "s5": "n6",
+      "s6": "n6"
+    },
+    "solver_status": "Optimal",
+    "total_latency": 420.0,
+    "score": 7.0
+  },
+  "best": {
+    "iteration": 2,
+    "placed": [
+      "i2",
+      "i3",
+      "i13",
+      "i14",
+      "i20",
+      "i22",
+      "i26",
+      "i27",
+      "i28",
+      "i29",
+      "i30"
+    ],
+    "unplaced": [
+      "i1",
+      "i6",
+      "i7",
+      "i8",
+      "i9",
+      "i16",
+      "i17",
+      "i23",
+      "i4",
+      "i5",
+      "i10",
+      "i11",
+      "i12",
+      "i15",
+      "i18",
+      "i19",
+      "i21",
+      "i24",
+      "i25"
+    ],
+    "levels": {
+      "i1": 2,
+      "i2": 2,
+      "i3": 2,
+      "i4": 2,
+      "i5": 2,
+      "i6": 1,
+      "i7": 1,
+      "i8": 2,
+      "i9": 2,
+      "i10": 2,
+      "i11": 2,
+      "i12": 2,
+      "i13": 0,
+      "i14": 0,
+      "i15": 2,
+      "i16": 2,
+      "i17": 2,
+      "i18": 2,
+      "i19": 2,
+      "i20": 2,
+      "i21": 2,
+      "i22": 1,
+      "i23": 2,
+      "i24": 1,
+      "i25": 2,
+      "i26": 0,
+      "i27": 0,
+      "i28": 0,
+      "i29": 0,
+      "i30": 0
+    },
+    "dims": {
+      "i1": [
+        "latency"
+      ],
+      "i2": [
+        "bandwidth"
+      ],
+      "i3": [
+        "bandwidth"
+      ],
+      "i4": [
+        "latency"
+      ],
+      "i5": [
+        "latency"
+      ],
+      "i6": [
+        "latency"
+      ],
+      "i7": [
+        "latency"
+      ],
+      "i8": [
+        "latency"
+      ],
+      "i9": [
+        "latency"
+      ],
+      "i10": [
+        "bandwidth",
+        "latency"
+      ],
+      "i11": [
+        "latency"
+      ],
+      "i12": [
+        "bandwidth",
+        "latency"
+      ],
+      "i13": [],
+      "i14": [],
+      "i15": [
+        "latency"
+      ],
+      "i16": [
+        "bandwidth"
+      ],
+      "i17": [
+        "bandwidth"
+      ],
+      "i18": [
+        "latency"
+      ],
+      "i19": [
+        "latency"
+      ],
+      "i20": [
+        "latency"
+      ],
+      "i21": [
+        "latency"
+      ],
+      "i22": [
+        "latency"
+      ],
+      "i23": [
+        "latency"
+      ],
+      "i24": [
+        "latency"
+      ],
+      "i25": [
+        "latency"
+      ],
+      "i26": [],
+      "i27": [],
+      "i28": [],
+      "i29": [],
+      "i30": []
+    },
+    "thresholds": {
+      "i1": {
+        "latency": 42,
+        "bandwidth": 90
+      },
+      "i2": {
+        "latency": 30,
+        "bandwidth": 54
+      },
+      "i3": {
+        "latency": 30,
+        "bandwidth": 54
+      },
+      "i4": {
+        "latency": 49,
+        "bandwidth": 120
+      },
+      "i5": {
+        "latency": 49,
+        "bandwidth": 120
+      },
+      "i6": {
+        "latency": 30
+      },
+      "i7": {
+        "latency": 30
+      },
+      "i8": {
+        "latency": 42
+      },
+      "i9": {
+        "latency": 42
+      },
+      "i10": {
+        "latency": 56,
+        "bandwidth": 150
+      },
+      "i11": {
+        "latency": 56,
+        "bandwidth": 250
+      },
+      "i12": {
+        "latency": 56,
+        "bandwidth": 150
+      },
+      "i13": {
+        "latency": 50,
+        "bandwidth": 210
+      },
+      "i14": {
+        "latency": 50,
+        "bandwidth": 210
+      },
+      "i15": {
+        "latency": 65,
+        "bandwidth": 150
+      },
+      "i16": {
+        "latency": 50,
+        "bandwidth": 120
+      },
+      "i17": {
+        "latency": 50,
+        "bandwidth": 120
+      },
+      "i18": {
+        "latency": 52
+      },
+      "i19": {
+        "latency": 52
+      },
+      "i20": {
+        "latency": 52
+      },
+      "i21": {
+        "latency": 59
+      },
+      "i22": {
+        "latency": 52
+      },
+      "i23": {
+        "latency": 42
+      },
+      "i24": {
+        "latency": 52
+      },
+      "i25": {
+        "latency": 59
+      },
+      "i26": {
+        "latency": 65,
+        "bandwidth": 60
+      },
+      "i27": {
+        "latency": 65,
+        "bandwidth": 60
+      },
+      "i28": {
+        "latency": 70,
+        "bandwidth": 100
+      },
+      "i29": {},
+      "i30": {}
+    },
+    "assignment": {
+      "s1": "g1",
+      "s2": "n12",
+      "s3": "n9",
+      "s4": "n9",
+      "s5": "n12",
+      "s6": "n12"
+    },
+    "solver_status": "Optimal",
+    "total_latency": 590.0,
+    "score": 9.4375
+  },
+  "profile_of": {
+    "i1": "P1_voice_ar_light",
+    "i2": "P1_voice_ar_light",
+    "i3": "P1_voice_ar_light",
+    "i4": "P2_voice_to_instructions",
+    "i5": "P2_voice_to_instructions",
+    "i6": "P3_critical_safety",
+    "i7": "P3_critical_safety",
+    "i8": "P4_edge_local_processing",
+    "i9": "P4_edge_local_processing",
+    "i10": "P5_multiuser_high_throughput",
+    "i11": "P5_multiuser_high_throughput",
+    "i12": "P5_multiuser_high_throughput",
+    "i13": "P6_smooth_rich_ar",
+    "i14": "P6_smooth_rich_ar",
+    "i15": "P7_contextual_adaptive_instructions",
+    "i16": "P7_contextual_adaptive_instructions",
+    "i17": "P7_contextual_adaptive_instructions",
+    "i18": "P8_continuity_mobility",
+    "i19": "P8_continuity_mobility",
+    "i20": "P8_continuity_mobility",
+    "i21": "P9_consistency_integrity",
+    "i22": "P9_consistency_integrity",
+    "i23": "P4_edge_local_processing",
+    "i24": "P9_consistency_integrity",
+    "i25": "P9_consistency_integrity",
+    "i26": "P10_battery_saving",
+    "i27": "P10_battery_saving",
+    "i28": "P11_resource_minimization",
+    "i29": "P12_availability_no_slo",
+    "i30": "P12_availability_no_slo"
+  },
+  "trace": {
+    "i1": {
+      "profile_id": "P1_voice_ar_light",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 30",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to latency lower bound 45.00 exceeding the latency SLO of 30. Relaxing the latency dimension to the next level (36) directly addresses this violation."
+        },
+        {
+          "iteration": 1,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 36",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The failure cause states that the latency lower bound is 45.00, which exceeds the current latency SLO of 36. Relaxing the latency dimension to the next level threshold of 42 (and subsequently up to level 2 if needed) is directly justified to accommodate this lower bound."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "latency"
+      ]
+    },
+    "i2": {
+      "profile_id": "P1_voice_ar_light",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (iii): bandwidth required by services 60 < bandwidth SLO 90",
+          "candidates": [
+            "bandwidth"
+          ],
+          "selected": [
+            "bandwidth"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to bandwidth required by services (60) being less than the bandwidth SLO (90). Relaxing the bandwidth dimension from 90 to 72 directly addresses this constraint violation."
+        },
+        {
+          "iteration": 1,
+          "cause": "pre-check (iii): bandwidth required by services 60 < bandwidth SLO 72",
+          "candidates": [
+            "bandwidth"
+          ],
+          "selected": [
+            "bandwidth"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to insufficient bandwidth (required 60 < SLO 72). Relaxing the bandwidth dimension to 54 directly addresses this pre-check violation."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "bandwidth"
+      ]
+    },
+    "i3": {
+      "profile_id": "P1_voice_ar_light",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (iii): bandwidth required by services 60 < bandwidth SLO 90",
+          "candidates": [
+            "bandwidth"
+          ],
+          "selected": [
+            "bandwidth"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to bandwidth required by services (60) being less than the bandwidth SLO (90). Relaxing the bandwidth dimension to the next level (72) directly addresses this pre-check violation."
+        },
+        {
+          "iteration": 1,
+          "cause": "pre-check (iii): bandwidth required by services 60 < bandwidth SLO 72",
+          "candidates": [
+            "bandwidth"
+          ],
+          "selected": [
+            "bandwidth"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to bandwidth required by services (60) being greater than the bandwidth SLO (72). Relaxing the bandwidth dimension to the next level (54) addresses this pre-check violation."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "bandwidth"
+      ]
+    },
+    "i4": {
+      "profile_id": "P2_voice_to_instructions",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 35",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to latency lower bound 45.00 exceeding the latency SLO of 35. Relaxing the latency dimension to the next level (42) moves it closer to meeting the infrastructure requirement."
+        },
+        {
+          "iteration": 1,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 42",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to latency lower bound 45.00 exceeding the latency SLO of 42. Relaxing the latency dimension to the next level threshold of 49 addresses this violation."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "latency"
+      ]
+    },
+    "i5": {
+      "profile_id": "P2_voice_to_instructions",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 35",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to latency lower bound 45.00 exceeding the latency SLO of 35. Relaxing latency to the next level (42) addresses this discrepancy."
+        },
+        {
+          "iteration": 1,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 42",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to latency lower bound 45.00 exceeding the current latency SLO of 42. Relaxing the latency dimension to 49 accommodates this lower bound."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "latency"
+      ]
+    },
+    "i6": {
+      "profile_id": "P3_critical_safety",
+      "K": 1,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 25",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to latency lower bound 45.00 exceeding the latency SLO of 25. Relaxing the latency dimension to 30 addresses this specific pre-check failure while adhering to the allowed relaxation level."
+        },
+        {
+          "iteration": 1,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 30",
+          "status": "max_level"
+        }
+      ],
+      "final_level": 1,
+      "final_dims": [
+        "latency"
+      ]
+    },
+    "i7": {
+      "profile_id": "P3_critical_safety",
+      "K": 1,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 25",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to latency lower bound 45.00 exceeding the latency SLO of 25. Relaxing latency to the next level (30) directly addresses this mismatch."
+        },
+        {
+          "iteration": 1,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 30",
+          "status": "max_level"
+        }
+      ],
+      "final_level": 1,
+      "final_dims": [
+        "latency"
+      ]
+    },
+    "i8": {
+      "profile_id": "P4_edge_local_processing",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 30",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to latency lower bound 45.00 exceeding the latency SLO of 30. Relaxing the latency dimension to the next level threshold of 36 directly addresses this constraint violation."
+        },
+        {
+          "iteration": 1,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 36",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to latency lower bound 45.00 exceeding the latency SLO of 36. Relaxing the latency dimension to the next level allows the SLO to accommodate the lower bound."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "latency"
+      ]
+    },
+    "i9": {
+      "profile_id": "P4_edge_local_processing",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 30",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to a pre-check latency violation where the lower bound (45.00) exceeds the intent's latency SLO (30). Relaxing the latency dimension to the next level (36) directly addresses this constraint."
+        },
+        {
+          "iteration": 1,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 36",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to the latency lower bound (45.00) exceeding the current latency SLO (36). Relaxing the latency dimension to the next level threshold (42) addresses this pre-check failure."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "latency"
+      ]
+    },
+    "i10": {
+      "profile_id": "P5_multiuser_high_throughput",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 40",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to pre-check (ii), where the latency lower bound of 45.00 exceeds the intent's latency SLO of 40. Relaxing the latency dimension to the next level threshold of 48 resolves this violation."
+        },
+        {
+          "iteration": 1,
+          "cause": "pre-check (iii): bandwidth required by services 180 < bandwidth SLO 250",
+          "candidates": [
+            "bandwidth"
+          ],
+          "selected": [
+            "bandwidth"
+          ],
+          "status": "selected",
+          "explanation": "The intent failed placement due to bandwidth required by services (180) being less than the bandwidth SLO (250). Relaxing the bandwidth dimension to the next level threshold of 150 resolves this pre-check failure."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "bandwidth",
+        "latency"
+      ]
+    },
+    "i11": {
+      "profile_id": "P5_multiuser_high_throughput",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 40",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to latency lower bound 45.00 exceeding the latency SLO of 40. Relaxing the latency dimension to the next level (48) directly addresses this violation."
+        },
+        {
+          "iteration": 1,
+          "cause": "MILP: conflict with the placed intentions (capacity / latency SLO)",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The intent placement failed due to an MILP conflict involving capacity and latency SLOs. Relaxing the latency threshold from 48 to 56 provides the necessary flexibility to resolve the conflict."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "latency"
+      ]
+    },
+    "i12": {
+      "profile_id": "P5_multiuser_high_throughput",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 40",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to latency lower bound 45.00 exceeding the latency SLO of 40. Relaxing the latency dimension to 48 accommodates the lower bound."
+        },
+        {
+          "iteration": 1,
+          "cause": "pre-check (iii): bandwidth required by services 180 < bandwidth SLO 250",
+          "candidates": [
+            "bandwidth"
+          ],
+          "selected": [
+            "bandwidth"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to bandwidth required by services (180) being less than the bandwidth SLO (250). Relaxing the bandwidth dimension to the next level addresses this constraint."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "bandwidth",
+        "latency"
+      ]
+    },
+    "i13": {
+      "profile_id": "P6_smooth_rich_ar",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i14": {
+      "profile_id": "P6_smooth_rich_ar",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i15": {
+      "profile_id": "P7_contextual_adaptive_instructions",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "MILP: conflict with the placed intentions (capacity / latency SLO)",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to a MILP conflict with capacity and latency SLOs. Relaxing the latency dimension from 50 to 58 gives the placement solver more flexibility to resolve resource and timing contentions."
+        },
+        {
+          "iteration": 1,
+          "cause": "MILP: conflict with the placed intentions (capacity / latency SLO)",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to a MILP conflict with capacity or latency SLO, and relaxing the latency dimension from 58 to 65 can help accommodate the intent's placement requirements."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "latency"
+      ]
+    },
+    "i16": {
+      "profile_id": "P7_contextual_adaptive_instructions",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (iii): bandwidth required by services 100 < bandwidth SLO 150",
+          "candidates": [
+            "bandwidth"
+          ],
+          "selected": [
+            "bandwidth"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to the bandwidth required by services (100) being less than the bandwidth SLO (150). Relaxing the bandwidth dimension addresses this specific mismatch."
+        },
+        {
+          "iteration": 1,
+          "cause": "pre-check (iii): bandwidth required by services 100 < bandwidth SLO 135",
+          "candidates": [
+            "bandwidth"
+          ],
+          "selected": [
+            "bandwidth"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to bandwidth pre-check (iii), where the required bandwidth is 100 while the current bandwidth SLO is 135. Relaxing the bandwidth dimension to 120 directly addresses this constraint."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "bandwidth"
+      ]
+    },
+    "i17": {
+      "profile_id": "P7_contextual_adaptive_instructions",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (iii): bandwidth required by services 100 < bandwidth SLO 150",
+          "candidates": [
+            "bandwidth"
+          ],
+          "selected": [
+            "bandwidth"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to bandwidth required by services 100 < bandwidth SLO 150. Relaxing the bandwidth dimension addresses this constraint."
+        },
+        {
+          "iteration": 1,
+          "cause": "pre-check (iii): bandwidth required by services 100 < bandwidth SLO 135",
+          "candidates": [
+            "bandwidth"
+          ],
+          "selected": [
+            "bandwidth"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to bandwidth required by services (100) being less than the bandwidth SLO (135). Relaxing the bandwidth dimension addresses this specific bottleneck."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "bandwidth"
+      ]
+    },
+    "i18": {
+      "profile_id": "P8_continuity_mobility",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 40",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to latency lower bound 45.00 exceeding the latency SLO of 40. Relaxing the latency dimension to the next level (46) will accommodate the lower bound."
+        },
+        {
+          "iteration": 1,
+          "cause": "MILP: conflict with the placed intentions (capacity / latency SLO)",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The intent placement failed due to an MILP conflict with capacity or latency SLO constraints. Relaxing the latency dimension from 46 to 52 provides the optimizer more flexibility to resolve the conflict."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "latency"
+      ]
+    },
+    "i19": {
+      "profile_id": "P8_continuity_mobility",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 40",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to latency lower bound 45.00 exceeding the latency SLO of 40. Relaxing the latency dimension to the next level (46) accommodates the minimum required bound."
+        },
+        {
+          "iteration": 1,
+          "cause": "MILP: conflict with the placed intentions (capacity / latency SLO)",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure for intent i19 is caused by an MILP conflict regarding capacity and latency SLO. Relaxing the latency dimension from 46 to 52 may provide the flexibility needed to resolve the conflict."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "latency"
+      ]
+    },
+    "i20": {
+      "profile_id": "P8_continuity_mobility",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 40",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to latency lower bound 45.00 exceeding the latency SLO of 40. Relaxing the latency dimension to 46 accommodates the lower bound constraint."
+        },
+        {
+          "iteration": 1,
+          "cause": "MILP: conflict with the placed intentions (capacity / latency SLO)",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to a MILP conflict with capacity or latency SLOs. Relaxing the latency dimension from 46 to 52 will ease the constraint and allow the placement engine to find a feasible path."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "latency"
+      ]
+    },
+    "i21": {
+      "profile_id": "P9_consistency_integrity",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "MILP: conflict with the placed intentions (capacity / latency SLO)",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure for intent i21 is due to a MILP conflict regarding capacity or latency SLO constraints. Relaxing the latency dimension from 45 to 52 provides the scheduler with the flexibility needed to resolve the resource conflict."
+        },
+        {
+          "iteration": 1,
+          "cause": "MILP: conflict with the placed intentions (capacity / latency SLO)",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to a MILP conflict with capacity and latency SLOs. Relaxing the latency threshold from 52 to 59 helps resolve the routing and latency constraint conflict for intent i21."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "latency"
+      ]
+    },
+    "i22": {
+      "profile_id": "P9_consistency_integrity",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "MILP: conflict with the placed intentions (capacity / latency SLO)",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure for intent i22 is caused by a MILP conflict with capacity and latency SLOs. Relaxing the latency dimension from 45 to 52 provides the optimizer with more flexibility to resolve the conflict."
+        }
+      ],
+      "final_level": 1,
+      "final_dims": [
+        "latency"
+      ]
+    },
+    "i23": {
+      "profile_id": "P4_edge_local_processing",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 30",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to latency lower bound 45.00 exceeding the current latency SLO of 30. Relaxing latency to the next level (36) addresses this constraint violation."
+        },
+        {
+          "iteration": 1,
+          "cause": "pre-check (ii): latency lower bound 45.00 > latency SLO 36",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure is due to latency lower bound 45.00 exceeding the current latency SLO of 36. Relaxing the latency threshold to 42 addresses this specific pre-check constraint violation."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "latency"
+      ]
+    },
+    "i24": {
+      "profile_id": "P9_consistency_integrity",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "MILP: conflict with the placed intentions (capacity / latency SLO)",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The intent placement failed due to an MILP conflict involving capacity and latency SLOs. Relaxing the latency threshold from 45 to 52 gives the placement engine more flexibility to resolve the resource and latency conflict."
+        }
+      ],
+      "final_level": 1,
+      "final_dims": [
+        "latency"
+      ]
+    },
+    "i25": {
+      "profile_id": "P9_consistency_integrity",
+      "K": 2,
+      "history": [
+        {
+          "iteration": 0,
+          "cause": "MILP: conflict with the placed intentions (capacity / latency SLO)",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The intent placement failed due to an MILP conflict with capacity and latency SLOs. Relaxing the latency threshold from 45 to 52 can help resolve the conflict and enable a feasible placement."
+        },
+        {
+          "iteration": 1,
+          "cause": "MILP: conflict with the placed intentions (capacity / latency SLO)",
+          "candidates": [
+            "latency"
+          ],
+          "selected": [
+            "latency"
+          ],
+          "status": "selected",
+          "explanation": "The placement failure for intent i25 is caused by an MILP conflict with capacity and latency SLOs. Relaxing the latency threshold from 52 to 59 provides the necessary flexibility for the placement engine to resolve resource and routing contention."
+        }
+      ],
+      "final_level": 2,
+      "final_dims": [
+        "latency"
+      ]
+    },
+    "i26": {
+      "profile_id": "P10_battery_saving",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i27": {
+      "profile_id": "P10_battery_saving",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i28": {
+      "profile_id": "P11_resource_minimization",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i29": {
+      "profile_id": "P12_availability_no_slo",
+      "K": 0,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i30": {
+      "profile_id": "P12_availability_no_slo",
+      "K": 0,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    }
+  },
+  "llm": {
+    "calls": 42,
+    "cache_hits": 0,
+    "refused": 0,
+    "invalid": 0,
+    "errors": 0,
+    "llm_time_s": 457.8137568999999
+  },
+  "milp_time_s": 170.34902679999993,
+  "elapsed_s": 629.4532364
+}

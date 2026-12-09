@@ -1,0 +1,4 @@
+mode,n_intents,placed_nominal,placed_best,recovered,score_nominal,score_best,best_iteration,iterations_run,n_relaxed_placed,mean_delta_relaxed,C_lat_nominal,C_lat_best,llm_calls,llm_cache_hits,llm_refused,llm_invalid,llm_errors,llm_time_s,milp_time_s,elapsed_s
+none,30,7,7,0,7.0,7.0,0,0,0,0.0,420.0,420.0,0,0,0,0,0,0.0,19.1,19.61
+rule,30,7,11,4,7.0,9.438,2,2,4,0.781,420.0,590.0,0,0,0,0,0,0.0,152.81,153.89
+llm,30,7,11,4,7.0,9.438,2,2,4,0.781,420.0,590.0,42,0,0,0,0,457.81,170.35,629.45

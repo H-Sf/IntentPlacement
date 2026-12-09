@@ -1,0 +1,912 @@
+{
+  "lambda": 0.5,
+  "provider": "rule-based",
+  "model": null,
+  "n_intents": 30,
+  "invalid_intents": [],
+  "unknown_profile": [],
+  "candidates": [
+    {
+      "iteration": 0,
+      "placed": [
+        "i13",
+        "i14",
+        "i26",
+        "i27",
+        "i28",
+        "i29",
+        "i30"
+      ],
+      "unplaced": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6",
+        "i7",
+        "i8",
+        "i9",
+        "i10",
+        "i11",
+        "i12",
+        "i16",
+        "i17",
+        "i18",
+        "i19",
+        "i20",
+        "i23",
+        "i15",
+        "i21",
+        "i22",
+        "i24",
+        "i25"
+      ],
+      "levels": {
+        "i1": 0,
+        "i2": 0,
+        "i3": 0,
+        "i4": 0,
+        "i5": 0,
+        "i6": 0,
+        "i7": 0,
+        "i8": 0,
+        "i9": 0,
+        "i10": 0,
+        "i11": 0,
+        "i12": 0,
+        "i13": 0,
+        "i14": 0,
+        "i15": 0,
+        "i16": 0,
+        "i17": 0,
+        "i18": 0,
+        "i19": 0,
+        "i20": 0,
+        "i21": 0,
+        "i22": 0,
+        "i23": 0,
+        "i24": 0,
+        "i25": 0,
+        "i26": 0,
+        "i27": 0,
+        "i28": 0,
+        "i29": 0,
+        "i30": 0
+      },
+      "dims": {
+        "i1": [],
+        "i2": [],
+        "i3": [],
+        "i4": [],
+        "i5": [],
+        "i6": [],
+        "i7": [],
+        "i8": [],
+        "i9": [],
+        "i10": [],
+        "i11": [],
+        "i12": [],
+        "i13": [],
+        "i14": [],
+        "i15": [],
+        "i16": [],
+        "i17": [],
+        "i18": [],
+        "i19": [],
+        "i20": [],
+        "i21": [],
+        "i22": [],
+        "i23": [],
+        "i24": [],
+        "i25": [],
+        "i26": [],
+        "i27": [],
+        "i28": [],
+        "i29": [],
+        "i30": []
+      },
+      "thresholds": {
+        "i1": {
+          "latency": 30,
+          "bandwidth": 90
+        },
+        "i2": {
+          "latency": 30,
+          "bandwidth": 90
+        },
+        "i3": {
+          "latency": 30,
+          "bandwidth": 90
+        },
+        "i4": {
+          "latency": 35,
+          "bandwidth": 120
+        },
+        "i5": {
+          "latency": 35,
+          "bandwidth": 120
+        },
+        "i6": {
+          "latency": 25
+        },
+        "i7": {
+          "latency": 25
+        },
+        "i8": {
+          "latency": 30
+        },
+        "i9": {
+          "latency": 30
+        },
+        "i10": {
+          "latency": 40,
+          "bandwidth": 250
+        },
+        "i11": {
+          "latency": 40,
+          "bandwidth": 250
+        },
+        "i12": {
+          "latency": 40,
+          "bandwidth": 250
+        },
+        "i13": {
+          "latency": 50,
+          "bandwidth": 210
+        },
+        "i14": {
+          "latency": 50,
+          "bandwidth": 210
+        },
+        "i15": {
+          "latency": 50,
+          "bandwidth": 150
+        },
+        "i16": {
+          "latency": 50,
+          "bandwidth": 150
+        },
+        "i17": {
+          "latency": 50,
+          "bandwidth": 150
+        },
+        "i18": {
+          "latency": 40
+        },
+        "i19": {
+          "latency": 40
+        },
+        "i20": {
+          "latency": 40
+        },
+        "i21": {
+          "latency": 45
+        },
+        "i22": {
+          "latency": 45
+        },
+        "i23": {
+          "latency": 30
+        },
+        "i24": {
+          "latency": 45
+        },
+        "i25": {
+          "latency": 45
+        },
+        "i26": {
+          "latency": 65,
+          "bandwidth": 60
+        },
+        "i27": {
+          "latency": 65,
+          "bandwidth": 60
+        },
+        "i28": {
+          "latency": 70,
+          "bandwidth": 100
+        },
+        "i29": {},
+        "i30": {}
+      },
+      "assignment": {
+        "s1": "n6",
+        "s2": "n6",
+        "s3": "n5",
+        "s4": "n5",
+        "s5": "n6",
+        "s6": "n6"
+      },
+      "solver_status": "Optimal",
+      "total_latency": 420.0,
+      "score": 7.0
+    }
+  ],
+  "baseline": {
+    "iteration": 0,
+    "placed": [
+      "i13",
+      "i14",
+      "i26",
+      "i27",
+      "i28",
+      "i29",
+      "i30"
+    ],
+    "unplaced": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8",
+      "i9",
+      "i10",
+      "i11",
+      "i12",
+      "i16",
+      "i17",
+      "i18",
+      "i19",
+      "i20",
+      "i23",
+      "i15",
+      "i21",
+      "i22",
+      "i24",
+      "i25"
+    ],
+    "levels": {
+      "i1": 0,
+      "i2": 0,
+      "i3": 0,
+      "i4": 0,
+      "i5": 0,
+      "i6": 0,
+      "i7": 0,
+      "i8": 0,
+      "i9": 0,
+      "i10": 0,
+      "i11": 0,
+      "i12": 0,
+      "i13": 0,
+      "i14": 0,
+      "i15": 0,
+      "i16": 0,
+      "i17": 0,
+      "i18": 0,
+      "i19": 0,
+      "i20": 0,
+      "i21": 0,
+      "i22": 0,
+      "i23": 0,
+      "i24": 0,
+      "i25": 0,
+      "i26": 0,
+      "i27": 0,
+      "i28": 0,
+      "i29": 0,
+      "i30": 0
+    },
+    "dims": {
+      "i1": [],
+      "i2": [],
+      "i3": [],
+      "i4": [],
+      "i5": [],
+      "i6": [],
+      "i7": [],
+      "i8": [],
+      "i9": [],
+      "i10": [],
+      "i11": [],
+      "i12": [],
+      "i13": [],
+      "i14": [],
+      "i15": [],
+      "i16": [],
+      "i17": [],
+      "i18": [],
+      "i19": [],
+      "i20": [],
+      "i21": [],
+      "i22": [],
+      "i23": [],
+      "i24": [],
+      "i25": [],
+      "i26": [],
+      "i27": [],
+      "i28": [],
+      "i29": [],
+      "i30": []
+    },
+    "thresholds": {
+      "i1": {
+        "latency": 30,
+        "bandwidth": 90
+      },
+      "i2": {
+        "latency": 30,
+        "bandwidth": 90
+      },
+      "i3": {
+        "latency": 30,
+        "bandwidth": 90
+      },
+      "i4": {
+        "latency": 35,
+        "bandwidth": 120
+      },
+      "i5": {
+        "latency": 35,
+        "bandwidth": 120
+      },
+      "i6": {
+        "latency": 25
+      },
+      "i7": {
+        "latency": 25
+      },
+      "i8": {
+        "latency": 30
+      },
+      "i9": {
+        "latency": 30
+      },
+      "i10": {
+        "latency": 40,
+        "bandwidth": 250
+      },
+      "i11": {
+        "latency": 40,
+        "bandwidth": 250
+      },
+      "i12": {
+        "latency": 40,
+        "bandwidth": 250
+      },
+      "i13": {
+        "latency": 50,
+        "bandwidth": 210
+      },
+      "i14": {
+        "latency": 50,
+        "bandwidth": 210
+      },
+      "i15": {
+        "latency": 50,
+        "bandwidth": 150
+      },
+      "i16": {
+        "latency": 50,
+        "bandwidth": 150
+      },
+      "i17": {
+        "latency": 50,
+        "bandwidth": 150
+      },
+      "i18": {
+        "latency": 40
+      },
+      "i19": {
+        "latency": 40
+      },
+      "i20": {
+        "latency": 40
+      },
+      "i21": {
+        "latency": 45
+      },
+      "i22": {
+        "latency": 45
+      },
+      "i23": {
+        "latency": 30
+      },
+      "i24": {
+        "latency": 45
+      },
+      "i25": {
+        "latency": 45
+      },
+      "i26": {
+        "latency": 65,
+        "bandwidth": 60
+      },
+      "i27": {
+        "latency": 65,
+        "bandwidth": 60
+      },
+      "i28": {
+        "latency": 70,
+        "bandwidth": 100
+      },
+      "i29": {},
+      "i30": {}
+    },
+    "assignment": {
+      "s1": "n6",
+      "s2": "n6",
+      "s3": "n5",
+      "s4": "n5",
+      "s5": "n6",
+      "s6": "n6"
+    },
+    "solver_status": "Optimal",
+    "total_latency": 420.0,
+    "score": 7.0
+  },
+  "best": {
+    "iteration": 0,
+    "placed": [
+      "i13",
+      "i14",
+      "i26",
+      "i27",
+      "i28",
+      "i29",
+      "i30"
+    ],
+    "unplaced": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8",
+      "i9",
+      "i10",
+      "i11",
+      "i12",
+      "i16",
+      "i17",
+      "i18",
+      "i19",
+      "i20",
+      "i23",
+      "i15",
+      "i21",
+      "i22",
+      "i24",
+      "i25"
+    ],
+    "levels": {
+      "i1": 0,
+      "i2": 0,
+      "i3": 0,
+      "i4": 0,
+      "i5": 0,
+      "i6": 0,
+      "i7": 0,
+      "i8": 0,
+      "i9": 0,
+      "i10": 0,
+      "i11": 0,
+      "i12": 0,
+      "i13": 0,
+      "i14": 0,
+      "i15": 0,
+      "i16": 0,
+      "i17": 0,
+      "i18": 0,
+      "i19": 0,
+      "i20": 0,
+      "i21": 0,
+      "i22": 0,
+      "i23": 0,
+      "i24": 0,
+      "i25": 0,
+      "i26": 0,
+      "i27": 0,
+      "i28": 0,
+      "i29": 0,
+      "i30": 0
+    },
+    "dims": {
+      "i1": [],
+      "i2": [],
+      "i3": [],
+      "i4": [],
+      "i5": [],
+      "i6": [],
+      "i7": [],
+      "i8": [],
+      "i9": [],
+      "i10": [],
+      "i11": [],
+      "i12": [],
+      "i13": [],
+      "i14": [],
+      "i15": [],
+      "i16": [],
+      "i17": [],
+      "i18": [],
+      "i19": [],
+      "i20": [],
+      "i21": [],
+      "i22": [],
+      "i23": [],
+      "i24": [],
+      "i25": [],
+      "i26": [],
+      "i27": [],
+      "i28": [],
+      "i29": [],
+      "i30": []
+    },
+    "thresholds": {
+      "i1": {
+        "latency": 30,
+        "bandwidth": 90
+      },
+      "i2": {
+        "latency": 30,
+        "bandwidth": 90
+      },
+      "i3": {
+        "latency": 30,
+        "bandwidth": 90
+      },
+      "i4": {
+        "latency": 35,
+        "bandwidth": 120
+      },
+      "i5": {
+        "latency": 35,
+        "bandwidth": 120
+      },
+      "i6": {
+        "latency": 25
+      },
+      "i7": {
+        "latency": 25
+      },
+      "i8": {
+        "latency": 30
+      },
+      "i9": {
+        "latency": 30
+      },
+      "i10": {
+        "latency": 40,
+        "bandwidth": 250
+      },
+      "i11": {
+        "latency": 40,
+        "bandwidth": 250
+      },
+      "i12": {
+        "latency": 40,
+        "bandwidth": 250
+      },
+      "i13": {
+        "latency": 50,
+        "bandwidth": 210
+      },
+      "i14": {
+        "latency": 50,
+        "bandwidth": 210
+      },
+      "i15": {
+        "latency": 50,
+        "bandwidth": 150
+      },
+      "i16": {
+        "latency": 50,
+        "bandwidth": 150
+      },
+      "i17": {
+        "latency": 50,
+        "bandwidth": 150
+      },
+      "i18": {
+        "latency": 40
+      },
+      "i19": {
+        "latency": 40
+      },
+      "i20": {
+        "latency": 40
+      },
+      "i21": {
+        "latency": 45
+      },
+      "i22": {
+        "latency": 45
+      },
+      "i23": {
+        "latency": 30
+      },
+      "i24": {
+        "latency": 45
+      },
+      "i25": {
+        "latency": 45
+      },
+      "i26": {
+        "latency": 65,
+        "bandwidth": 60
+      },
+      "i27": {
+        "latency": 65,
+        "bandwidth": 60
+      },
+      "i28": {
+        "latency": 70,
+        "bandwidth": 100
+      },
+      "i29": {},
+      "i30": {}
+    },
+    "assignment": {
+      "s1": "n6",
+      "s2": "n6",
+      "s3": "n5",
+      "s4": "n5",
+      "s5": "n6",
+      "s6": "n6"
+    },
+    "solver_status": "Optimal",
+    "total_latency": 420.0,
+    "score": 7.0
+  },
+  "profile_of": {
+    "i1": "P1_voice_ar_light",
+    "i2": "P1_voice_ar_light",
+    "i3": "P1_voice_ar_light",
+    "i4": "P2_voice_to_instructions",
+    "i5": "P2_voice_to_instructions",
+    "i6": "P3_critical_safety",
+    "i7": "P3_critical_safety",
+    "i8": "P4_edge_local_processing",
+    "i9": "P4_edge_local_processing",
+    "i10": "P5_multiuser_high_throughput",
+    "i11": "P5_multiuser_high_throughput",
+    "i12": "P5_multiuser_high_throughput",
+    "i13": "P6_smooth_rich_ar",
+    "i14": "P6_smooth_rich_ar",
+    "i15": "P7_contextual_adaptive_instructions",
+    "i16": "P7_contextual_adaptive_instructions",
+    "i17": "P7_contextual_adaptive_instructions",
+    "i18": "P8_continuity_mobility",
+    "i19": "P8_continuity_mobility",
+    "i20": "P8_continuity_mobility",
+    "i21": "P9_consistency_integrity",
+    "i22": "P9_consistency_integrity",
+    "i23": "P4_edge_local_processing",
+    "i24": "P9_consistency_integrity",
+    "i25": "P9_consistency_integrity",
+    "i26": "P10_battery_saving",
+    "i27": "P10_battery_saving",
+    "i28": "P11_resource_minimization",
+    "i29": "P12_availability_no_slo",
+    "i30": "P12_availability_no_slo"
+  },
+  "trace": {
+    "i1": {
+      "profile_id": "P1_voice_ar_light",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i2": {
+      "profile_id": "P1_voice_ar_light",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i3": {
+      "profile_id": "P1_voice_ar_light",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i4": {
+      "profile_id": "P2_voice_to_instructions",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i5": {
+      "profile_id": "P2_voice_to_instructions",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i6": {
+      "profile_id": "P3_critical_safety",
+      "K": 1,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i7": {
+      "profile_id": "P3_critical_safety",
+      "K": 1,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i8": {
+      "profile_id": "P4_edge_local_processing",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i9": {
+      "profile_id": "P4_edge_local_processing",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i10": {
+      "profile_id": "P5_multiuser_high_throughput",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i11": {
+      "profile_id": "P5_multiuser_high_throughput",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i12": {
+      "profile_id": "P5_multiuser_high_throughput",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i13": {
+      "profile_id": "P6_smooth_rich_ar",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i14": {
+      "profile_id": "P6_smooth_rich_ar",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i15": {
+      "profile_id": "P7_contextual_adaptive_instructions",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i16": {
+      "profile_id": "P7_contextual_adaptive_instructions",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i17": {
+      "profile_id": "P7_contextual_adaptive_instructions",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i18": {
+      "profile_id": "P8_continuity_mobility",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i19": {
+      "profile_id": "P8_continuity_mobility",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i20": {
+      "profile_id": "P8_continuity_mobility",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i21": {
+      "profile_id": "P9_consistency_integrity",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i22": {
+      "profile_id": "P9_consistency_integrity",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i23": {
+      "profile_id": "P4_edge_local_processing",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i24": {
+      "profile_id": "P9_consistency_integrity",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i25": {
+      "profile_id": "P9_consistency_integrity",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i26": {
+      "profile_id": "P10_battery_saving",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i27": {
+      "profile_id": "P10_battery_saving",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i28": {
+      "profile_id": "P11_resource_minimization",
+      "K": 2,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i29": {
+      "profile_id": "P12_availability_no_slo",
+      "K": 0,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    },
+    "i30": {
+      "profile_id": "P12_availability_no_slo",
+      "K": 0,
+      "history": [],
+      "final_level": 0,
+      "final_dims": []
+    }
+  },
+  "llm": {
+    "calls": 0,
+    "cache_hits": 0,
+    "refused": 0,
+    "invalid": 0,
+    "errors": 0,
+    "llm_time_s": 0.0
+  },
+  "milp_time_s": 19.0989747,
+  "elapsed_s": 19.605414100000004
+}

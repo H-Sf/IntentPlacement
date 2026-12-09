@@ -1,0 +1,152 @@
+[
+  {
+    "id": "i1",
+    "raw_text": "{\n  \"services\": [\n    \"s3\",\n    \"s4\"\n  ],\n  \"latency\": 30,\n  \"bandwidth\": 90,\n  \"profile_id\": \"P1_voice_ar_light\"\n}",
+    "error": null
+  },
+  {
+    "id": "i2",
+    "raw_text": "{\n  \"services\": [\n    \"s1\"\n  ],\n  \"latency\": 30,\n  \"bandwidth\": 90,\n  \"profile_id\": \"P1_voice_ar_light\"\n}",
+    "error": null
+  },
+  {
+    "id": "i3",
+    "raw_text": "{\n  \"services\": [\n    \"s1\"\n  ],\n  \"latency\": 30,\n  \"bandwidth\": 90,\n  \"profile_id\": \"P1_voice_ar_light\"\n}",
+    "error": null
+  },
+  {
+    "id": "i4",
+    "raw_text": "{\n  \"services\": [\n    \"s1\",\n    \"s4\"\n  ],\n  \"latency\": 35,\n  \"bandwidth\": 120,\n  \"profile_id\": \"P2_voice_to_instructions\"\n}",
+    "error": null
+  },
+  {
+    "id": "i5",
+    "raw_text": "{\n  \"services\": [\n    \"s1\",\n    \"s2\",\n    \"s4\"\n  ],\n  \"latency\": 35,\n  \"bandwidth\": 120,\n  \"profile_id\": \"P2_voice_to_instructions\"\n}",
+    "error": null
+  },
+  {
+    "id": "i6",
+    "raw_text": "{\"services\": [\"s5\"], \"latency\": 25, \"bandwidth\": null, \"profile_id\": \"P3_critical_safety\"}",
+    "error": null
+  },
+  {
+    "id": "i7",
+    "raw_text": "{\n  \"services\": [\n    \"s5\"\n  ],\n  \"latency\": 25,\n  \"bandwidth\": null,\n  \"profile_id\": \"P3_critical_safety\"\n}",
+    "error": null
+  },
+  {
+    "id": "i8",
+    "raw_text": "{\"services\": [\"s1\", \"s3\"], \"latency\": 30, \"bandwidth\": null, \"profile_id\": \"P4_edge_local_processing\"}",
+    "error": null
+  },
+  {
+    "id": "i9",
+    "raw_text": "{\n  \"services\": [\n    \"s1\",\n    \"s3\"\n  ],\n  \"latency\": 30,\n  \"bandwidth\": null,\n  \"profile_id\": \"P4_edge_local_processing\"\n}",
+    "error": null
+  },
+  {
+    "id": "i10",
+    "raw_text": "{\"services\": [\"s1\", \"s3\"], \"latency\": 40, \"bandwidth\": 250, \"profile_id\": \"P5_multiuser_high_throughput\"}",
+    "error": null
+  },
+  {
+    "id": "i11",
+    "raw_text": "{\n  \"services\": [\n    \"s1\",\n    \"s2\",\n    \"s3\",\n    \"s4\",\n    \"s5\",\n    \"s6\"\n  ],\n  \"latency\": 40,\n  \"bandwidth\": 250,\n  \"profile_id\": \"P5_multiuser_high_throughput\"\n}",
+    "error": null
+  },
+  {
+    "id": "i12",
+    "raw_text": "{\n  \"services\": [\n    \"s1\",\n    \"s3\"\n  ],\n  \"latency\": 40,\n  \"bandwidth\": 250,\n  \"profile_id\": \"P5_multiuser_high_throughput\"\n}",
+    "error": null
+  },
+  {
+    "id": "i13",
+    "raw_text": "{\n  \"services\": [\n    \"s3\",\n    \"s4\"\n  ],\n  \"latency\": 50,\n  \"bandwidth\": 210,\n  \"profile_id\": \"P6_smooth_rich_ar\"\n}",
+    "error": null
+  },
+  {
+    "id": "i14",
+    "raw_text": "{\n  \"services\": [\n    \"s3\",\n    \"s4\"\n  ],\n  \"latency\": 50,\n  \"bandwidth\": 210,\n  \"profile_id\": \"P6_smooth_rich_ar\"\n}",
+    "error": null
+  },
+  {
+    "id": "i15",
+    "raw_text": "{\n  \"services\": [\n    \"s2\",\n    \"s4\",\n    \"s7\"\n  ],\n  \"latency\": 50,\n  \"bandwidth\": 150,\n  \"profile_id\": \"P7_contextual_adaptive_instructions\"\n}",
+    "error": null
+  },
+  {
+    "id": "i16",
+    "raw_text": "{\"services\": [\"s4\", \"s7\"], \"latency\": 50, \"bandwidth\": 150, \"profile_id\": \"P7_contextual_adaptive_instructions\"}",
+    "error": null
+  },
+  {
+    "id": "i17",
+    "raw_text": "{\n  \"services\": [\n    \"s4\"\n  ],\n  \"latency\": 50,\n  \"bandwidth\": 150,\n  \"profile_id\": \"P7_contextual_adaptive_instructions\"\n}",
+    "error": null
+  },
+  {
+    "id": "i18",
+    "raw_text": "{\n  \"services\": [\n    \"s2\",\n    \"s3\",\n    \"s4\"\n  ],\n  \"latency\": 40,\n  \"bandwidth\": null,\n  \"profile_id\": \"P8_continuity_mobility\"\n}",
+    "error": null
+  },
+  {
+    "id": "i19",
+    "raw_text": "{\"services\": [\"s2\", \"s3\", \"s4\"], \"latency\": 40, \"bandwidth\": null, \"profile_id\": \"P8_continuity_mobility\"}",
+    "error": null
+  },
+  {
+    "id": "i20",
+    "raw_text": "{\n  \"services\": [\n    \"s3\",\n    \"s4\"\n  ],\n  \"latency\": 40,\n  \"bandwidth\": null,\n  \"profile_id\": \"P8_continuity_mobility\"\n}",
+    "error": null
+  },
+  {
+    "id": "i21",
+    "raw_text": "{\n  \"services\": [\n    \"s2\",\n    \"s4\",\n    \"s6\"\n  ],\n  \"latency\": 45,\n  \"bandwidth\": null,\n  \"profile_id\": \"P9_consistency_integrity\"\n}",
+    "error": null
+  },
+  {
+    "id": "i22",
+    "raw_text": "{\n  \"services\": [\n    \"s4\"\n  ],\n  \"latency\": 45,\n  \"bandwidth\": null,\n  \"profile_id\": \"P9_consistency_integrity\"\n}",
+    "error": null
+  },
+  {
+    "id": "i23",
+    "raw_text": "{\n  \"services\": [\n    \"s1\",\n    \"s2\",\n    \"s3\",\n    \"s4\",\n    \"s5\",\n    \"s6\"\n  ],\n  \"latency\": 30,\n  \"bandwidth\": null,\n  \"profile_id\": \"P4_edge_local_processing\"\n}",
+    "error": null
+  },
+  {
+    "id": "i24",
+    "raw_text": "{\n  \"services\": [\n    \"s1\",\n    \"s2\",\n    \"s6\"\n  ],\n  \"latency\": 45,\n  \"bandwidth\": null,\n  \"profile_id\": \"P9_consistency_integrity\"\n}",
+    "error": null
+  },
+  {
+    "id": "i25",
+    "raw_text": "{\n  \"services\": [\n    \"s1\",\n    \"s2\",\n    \"s3\",\n    \"s6\"\n  ],\n  \"latency\": 45,\n  \"bandwidth\": null,\n  \"profile_id\": \"P9_consistency_integrity\"\n}",
+    "error": null
+  },
+  {
+    "id": "i26",
+    "raw_text": "{\n  \"services\": [\n    \"s3\",\n    \"s4\"\n  ],\n  \"latency\": 65,\n  \"bandwidth\": 60,\n  \"profile_id\": \"P10_battery_saving\"\n}",
+    "error": null
+  },
+  {
+    "id": "i27",
+    "raw_text": "{\n  \"services\": [\n    \"s3\",\n    \"s4\"\n  ],\n  \"latency\": 65,\n  \"bandwidth\": 60,\n  \"profile_id\": \"P10_battery_saving\"\n}",
+    "error": null
+  },
+  {
+    "id": "i28",
+    "raw_text": "{\n  \"services\": [\n    \"s4\"\n  ],\n  \"latency\": 70,\n  \"bandwidth\": 100,\n  \"profile_id\": \"P11_resource_minimization\"\n}",
+    "error": null
+  },
+  {
+    "id": "i29",
+    "raw_text": "{\n  \"services\": [\n    \"s1\",\n    \"s2\",\n    \"s3\",\n    \"s4\",\n    \"s5\",\n    \"s6\"\n  ],\n  \"latency\": null,\n  \"bandwidth\": null,\n  \"profile_id\": \"P12_availability_no_slo\"\n}",
+    "error": null
+  },
+  {
+    "id": "i30",
+    "raw_text": "{\n  \"services\": [\n    \"s2\",\n    \"s5\"\n  ],\n  \"latency\": null,\n  \"bandwidth\": null,\n  \"profile_id\": \"P12_availability_no_slo\"\n}",
+    "error": null
+  }
+]

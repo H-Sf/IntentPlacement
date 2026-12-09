@@ -1,0 +1,359 @@
+{
+  "intentions": [
+    {
+      "id": "i1",
+      "description": "I prefer basic AR overlays to waiting for rich ones to render.",
+      "services": [
+        "s3",
+        "s4"
+      ],
+      "SLO": {
+        "latency": 30,
+        "bandwidth": 90
+      }
+    },
+    {
+      "id": "i2",
+      "description": "I need to talk to the assistant hands-free so my hands stay on the equipment.",
+      "services": [
+        "s1"
+      ],
+      "SLO": {
+        "latency": 30,
+        "bandwidth": 90
+      }
+    },
+    {
+      "id": "i3",
+      "description": "I need to be able to ask the assistant things by speaking while my hands are busy repairing.",
+      "services": [
+        "s1"
+      ],
+      "SLO": {
+        "latency": 30,
+        "bandwidth": 90
+      }
+    },
+    {
+      "id": "i4",
+      "description": "I want the maintenance steps to show up on my display with minimal delay once I speak my request.",
+      "services": [
+        "s1",
+        "s4"
+      ],
+      "SLO": {
+        "latency": 35,
+        "bandwidth": 120
+      }
+    },
+    {
+      "id": "i5",
+      "description": "I want the repair procedure to appear on screen right away after I ask for it by voice.",
+      "services": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "SLO": {
+        "latency": 35,
+        "bandwidth": 120
+      }
+    },
+    {
+      "id": "i6",
+      "description": "I need urgent hazard alerts and evacuation or shutdown steps to stay reachable even if the connection degrades or part of the system goes down.",
+      "services": [
+        "s5"
+      ],
+      "SLO": {
+        "latency": 25
+      }
+    },
+    {
+      "id": "i7",
+      "description": "I need access to danger notifications and emergency instructions even if the wireless link is weak or a component stops responding.",
+      "services": [
+        "s5"
+      ],
+      "SLO": {
+        "latency": 25
+      }
+    },
+    {
+      "id": "i8",
+      "description": "I prefer that speech and sensitive camera footage be handled on servers close to the factory floor instead of being shipped to a remote data center.",
+      "services": [
+        "s1",
+        "s3"
+      ],
+      "SLO": {
+        "latency": 30
+      }
+    },
+    {
+      "id": "i9",
+      "description": "I want the processing of my voice input and camera feeds kept local at the network edge, not in the distant cloud.",
+      "services": [
+        "s1",
+        "s3"
+      ],
+      "SLO": {
+        "latency": 30
+      }
+    },
+    {
+      "id": "i10",
+      "description": "I want my spoken requests and camera feeds to be handled without delay when many technicians ask for help at the same moment.",
+      "services": [
+        "s1",
+        "s3"
+      ],
+      "SLO": {
+        "latency": 40,
+        "bandwidth": 250
+      }
+    },
+    {
+      "id": "i11",
+      "description": "I want the assistant to stay responsive as more workers join and send requests in parallel.",
+      "services": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "SLO": {
+        "latency": 40,
+        "bandwidth": 250
+      }
+    },
+    {
+      "id": "i12",
+      "description": "I need my audio commands and live camera input to get served promptly, even during peak demand from my colleagues.",
+      "services": [
+        "s1",
+        "s3"
+      ],
+      "SLO": {
+        "latency": 40,
+        "bandwidth": 250
+      }
+    },
+    {
+      "id": "i13",
+      "description": "I want animated overlays and detailed three-dimensional machine models to run fluidly, with no stutter or loss in image quality.",
+      "services": [
+        "s3",
+        "s4"
+      ],
+      "SLO": {
+        "latency": 50,
+        "bandwidth": 210
+      }
+    },
+    {
+      "id": "i14",
+      "description": "I need the augmented reality content, including its rendered models and motion, to look sharp and play without any hiccups.",
+      "services": [
+        "s3",
+        "s4"
+      ],
+      "SLO": {
+        "latency": 50,
+        "bandwidth": 210
+      }
+    },
+    {
+      "id": "i15",
+      "description": "I want the system to recognize which machine I am standing in front of and tailor its guidance to how that machine is set up and what state it is in.",
+      "services": [
+        "s2",
+        "s4",
+        "s7"
+      ],
+      "SLO": {
+        "latency": 50,
+        "bandwidth": 150
+      }
+    },
+    {
+      "id": "i16",
+      "description": "I want beginners to get thorough walkthroughs while experts only see short summaries, depending on my level of expertise.",
+      "services": [
+        "s4",
+        "s7"
+      ],
+      "SLO": {
+        "latency": 50,
+        "bandwidth": 150
+      }
+    },
+    {
+      "id": "i17",
+      "description": "I want instructions to match my skill level, long and detailed when a task is new to me and brief when I know it well.",
+      "services": [
+        "s4"
+      ],
+      "SLO": {
+        "latency": 50,
+        "bandwidth": 150
+      }
+    },
+    {
+      "id": "i18",
+      "description": "I want my maintenance support to carry on seamlessly as I walk from one zone of the plant to another or when the wireless connection becomes shaky.",
+      "services": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "SLO": {
+        "latency": 40
+      }
+    },
+    {
+      "id": "i19",
+      "description": "I want AR guidance to keep going without a break as I travel between machines and areas of the shop floor.",
+      "services": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "SLO": {
+        "latency": 40
+      }
+    },
+    {
+      "id": "i20",
+      "description": "I need a flaky network or a change of location not to cut off the help I'm receiving.",
+      "services": [
+        "s3",
+        "s4"
+      ],
+      "SLO": {
+        "latency": 40
+      }
+    },
+    {
+      "id": "i21",
+      "description": "I want what the screen tells me to be consistent with how this particular machine is actually set up, what it is doing now, and the procedure being followed.",
+      "services": [
+        "s2",
+        "s4",
+        "s6"
+      ],
+      "SLO": {
+        "latency": 45
+      }
+    },
+    {
+      "id": "i22",
+      "description": "I want the following maintenance step to be shown only once I have finished the one I'm currently performing.",
+      "services": [
+        "s4"
+      ],
+      "SLO": {
+        "latency": 45
+      }
+    },
+    {
+      "id": "i23",
+      "description": "I prefer power-saving Edge machines as long as they still meet my response-time needs and keep the service available.",
+      "services": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "SLO": {
+        "latency": 30
+      }
+    },
+    {
+      "id": "i24",
+      "description": "I need private recordings of machines, spoken audio and plant data to stay inside the plant's own network.",
+      "services": [
+        "s1",
+        "s2",
+        "s6"
+      ],
+      "SLO": {
+        "latency": 45
+      }
+    },
+    {
+      "id": "i25",
+      "description": "I need my speech, camera footage and maintenance data to be safeguarded while they are being sent and processed.",
+      "services": [
+        "s1",
+        "s2",
+        "s3",
+        "s6"
+      ],
+      "SLO": {
+        "latency": 45
+      }
+    },
+    {
+      "id": "i26",
+      "description": "I want the glasses to last longer on a charge by avoiding needless camera capture, upload and computation.",
+      "services": [
+        "s3",
+        "s4"
+      ],
+      "SLO": {
+        "latency": 65,
+        "bandwidth": 60
+      }
+    },
+    {
+      "id": "i27",
+      "description": "I want to reduce how much video my headset records, sends and processes so its battery doesn't drain.",
+      "services": [
+        "s3",
+        "s4"
+      ],
+      "SLO": {
+        "latency": 65,
+        "bandwidth": 60
+      }
+    },
+    {
+      "id": "i28",
+      "description": "I want to use as little compute and network capacity as possible while still meeting what I need from the maintenance assistant.",
+      "services": [
+        "s4"
+      ],
+      "SLO": {
+        "latency": 70,
+        "bandwidth": 100
+      }
+    },
+    {
+      "id": "i29",
+      "description": "I need the service to heal itself if any part of the assistance stack or the machine hosting it breaks.",
+      "services": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "SLO": {}
+    },
+    {
+      "id": "i30",
+      "description": "I need a crash of a module or of the server it runs on to be repaired by the system on its own, without me doing anything.",
+      "services": [
+        "s2",
+        "s5"
+      ],
+      "SLO": {}
+    }
+  ]
+}

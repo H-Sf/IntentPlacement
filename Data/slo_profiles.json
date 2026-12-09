@@ -1,0 +1,377 @@
+{
+  "meta": {
+    "description": "SLO profile knowledge base for the Intent Translator (RAG) and the Intent Negotiator (v2, aligned on ground_truth.json)",
+    "units": {
+      "latency": "ms (maximum)",
+      "bandwidth": "Mbps (minimum)"
+    },
+    "relaxation_model": {
+      "latency_formula": "L_k = ceil(L_0 * (1 + k * alpha_class))",
+      "bandwidth_formula": "B_k = floor(B_0 * (1 - k * beta_class))",
+      "global_bounds": {
+        "alpha_max": 0.4,
+        "beta_max": 0.4
+      },
+      "relaxation_rate": "delta = (k * alpha_class) / alpha_max (0 = nominal, 1 = maximum allowed relaxation; comparable across classes)"
+    },
+    "partial_slo": "A null/absent latency or bandwidth means the profile does not constrain that metric; relaxation applies only to defined metrics.",
+    "composite_rule": "Composite intent: latency = min over sub-intentions, bandwidth = max over sub-intentions (strictest wins).",
+    "relaxation_classes": {
+      "strict": {
+        "alpha": 0.2,
+        "beta": 0.2
+      },
+      "standard": {
+        "alpha": 0.15,
+        "beta": 0.1
+      },
+      "tolerant": {
+        "alpha": 0.1,
+        "beta": 0.1
+      }
+    }
+  },
+  "profiles": [
+    {
+      "profile_id": "P1_voice_ar_light",
+      "description": "Voice interaction with lightweight AR, very low latency",
+      "indicators": [
+        "voice commands without interrupting",
+        "simplified AR animations",
+        "interact with the assistant"
+      ],
+      "relaxation_class": "strict",
+      "max_levels": 2,
+      "levels": [
+        {
+          "level": 0,
+          "latency": 30,
+          "bandwidth": 90,
+          "delta": 0.0
+        },
+        {
+          "level": 1,
+          "latency": 36,
+          "bandwidth": 72,
+          "delta": 0.5
+        },
+        {
+          "level": 2,
+          "latency": 42,
+          "bandwidth": 54,
+          "delta": 1.0
+        }
+      ]
+    },
+    {
+      "profile_id": "P2_voice_to_instructions",
+      "description": "Voice request answered by displayed instructions as fast as possible",
+      "indicators": [
+        "as quickly as possible",
+        "after submitting a voice request"
+      ],
+      "relaxation_class": "strict",
+      "max_levels": 2,
+      "levels": [
+        {
+          "level": 0,
+          "latency": 35,
+          "bandwidth": 120,
+          "delta": 0.0
+        },
+        {
+          "level": 1,
+          "latency": 42,
+          "bandwidth": 96,
+          "delta": 0.5
+        },
+        {
+          "level": 2,
+          "latency": 49,
+          "bandwidth": 72,
+          "delta": 1.0
+        }
+      ]
+    },
+    {
+      "profile_id": "P3_critical_safety",
+      "description": "Critical warnings/emergency procedures that must stay reachable under degraded conditions",
+      "indicators": [
+        "critical safety warnings",
+        "emergency procedures",
+        "network conditions are poor"
+      ],
+      "relaxation_class": "strict",
+      "max_levels": 1,
+      "levels": [
+        {
+          "level": 0,
+          "latency": 25,
+          "delta": 0.0
+        },
+        {
+          "level": 1,
+          "latency": 30,
+          "delta": 0.5
+        }
+      ]
+    },
+    {
+      "profile_id": "P4_edge_local_processing",
+      "description": "Processing on nearby Edge servers instead of the Cloud",
+      "indicators": [
+        "nearby Edge servers",
+        "rather than sending all data to the Cloud"
+      ],
+      "relaxation_class": "strict",
+      "max_levels": 2,
+      "levels": [
+        {
+          "level": 0,
+          "latency": 30,
+          "delta": 0.0
+        },
+        {
+          "level": 1,
+          "latency": 36,
+          "delta": 0.5
+        },
+        {
+          "level": 2,
+          "latency": 42,
+          "delta": 1.0
+        }
+      ]
+    },
+    {
+      "profile_id": "P5_multiuser_high_throughput",
+      "description": "Voice+video processed immediately under concurrent technicians (scalability)",
+      "indicators": [
+        "simultaneously",
+        "number of connected technicians",
+        "video streams",
+        "immediately"
+      ],
+      "relaxation_class": "strict",
+      "max_levels": 2,
+      "levels": [
+        {
+          "level": 0,
+          "latency": 40,
+          "bandwidth": 250,
+          "delta": 0.0
+        },
+        {
+          "level": 1,
+          "latency": 48,
+          "bandwidth": 200,
+          "delta": 0.5
+        },
+        {
+          "level": 2,
+          "latency": 56,
+          "bandwidth": 150,
+          "delta": 1.0
+        }
+      ]
+    },
+    {
+      "profile_id": "P6_smooth_rich_ar",
+      "description": "Smooth, high-quality AR (3D models, animations)",
+      "indicators": [
+        "smoothly",
+        "3D models",
+        "without interruptions or visual degradation",
+        "high-quality AR"
+      ],
+      "relaxation_class": "standard",
+      "max_levels": 2,
+      "levels": [
+        {
+          "level": 0,
+          "latency": 50,
+          "bandwidth": 210,
+          "delta": 0.0
+        },
+        {
+          "level": 1,
+          "latency": 58,
+          "bandwidth": 189,
+          "delta": 0.375
+        },
+        {
+          "level": 2,
+          "latency": 65,
+          "bandwidth": 168,
+          "delta": 0.75
+        }
+      ]
+    },
+    {
+      "profile_id": "P7_contextual_adaptive_instructions",
+      "description": "Instructions adapted to machine configuration/state or technician experience",
+      "indicators": [
+        "identify the machine",
+        "adapted to",
+        "technical experience"
+      ],
+      "relaxation_class": "standard",
+      "max_levels": 2,
+      "levels": [
+        {
+          "level": 0,
+          "latency": 50,
+          "bandwidth": 150,
+          "delta": 0.0
+        },
+        {
+          "level": 1,
+          "latency": 58,
+          "bandwidth": 135,
+          "delta": 0.375
+        },
+        {
+          "level": 2,
+          "latency": 65,
+          "bandwidth": 120,
+          "delta": 0.75
+        }
+      ]
+    },
+    {
+      "profile_id": "P8_continuity_mobility",
+      "description": "Uninterrupted AR assistance when moving or when links are unstable",
+      "indicators": [
+        "moving between",
+        "production areas",
+        "communication links become unstable",
+        "without service interruptions"
+      ],
+      "relaxation_class": "standard",
+      "max_levels": 2,
+      "levels": [
+        {
+          "level": 0,
+          "latency": 40,
+          "delta": 0.0
+        },
+        {
+          "level": 1,
+          "latency": 46,
+          "delta": 0.375
+        },
+        {
+          "level": 2,
+          "latency": 52,
+          "delta": 0.75
+        }
+      ]
+    },
+    {
+      "profile_id": "P9_consistency_integrity",
+      "description": "Correct, coherent, protected content and state (accuracy, security, sequencing, energy-aware edge)",
+      "indicators": [
+        "exact machine configuration",
+        "protected during transmission",
+        "confidential",
+        "leave the factory network",
+        "only after I have completed",
+        "energy-efficient Edge"
+      ],
+      "relaxation_class": "standard",
+      "max_levels": 2,
+      "levels": [
+        {
+          "level": 0,
+          "latency": 45,
+          "delta": 0.0
+        },
+        {
+          "level": 1,
+          "latency": 52,
+          "delta": 0.375
+        },
+        {
+          "level": 2,
+          "latency": 59,
+          "delta": 0.75
+        }
+      ]
+    },
+    {
+      "profile_id": "P10_battery_saving",
+      "description": "Smart-glasses battery preservation (reduced video acquisition/transmission)",
+      "indicators": [
+        "preserve my smart glasses' battery",
+        "minimizing unnecessary video"
+      ],
+      "relaxation_class": "tolerant",
+      "max_levels": 2,
+      "levels": [
+        {
+          "level": 0,
+          "latency": 65,
+          "bandwidth": 60,
+          "delta": 0.0
+        },
+        {
+          "level": 1,
+          "latency": 72,
+          "bandwidth": 54,
+          "delta": 0.25
+        },
+        {
+          "level": 2,
+          "latency": 78,
+          "bandwidth": 48,
+          "delta": 0.5
+        }
+      ]
+    },
+    {
+      "profile_id": "P11_resource_minimization",
+      "description": "Minimum computing/communication resources while meeting requirements",
+      "indicators": [
+        "minimum computing and communication resources"
+      ],
+      "relaxation_class": "tolerant",
+      "max_levels": 2,
+      "levels": [
+        {
+          "level": 0,
+          "latency": 70,
+          "bandwidth": 100,
+          "delta": 0.0
+        },
+        {
+          "level": 1,
+          "latency": 77,
+          "bandwidth": 90,
+          "delta": 0.25
+        },
+        {
+          "level": 2,
+          "latency": 84,
+          "bandwidth": 80,
+          "delta": 0.5
+        }
+      ]
+    },
+    {
+      "profile_id": "P12_availability_no_slo",
+      "description": "Recovery/failover goals with no quantitative SLO",
+      "indicators": [
+        "recover automatically",
+        "component or hosting node fails"
+      ],
+      "relaxation_class": "tolerant",
+      "max_levels": 0,
+      "levels": [
+        {
+          "level": 0,
+          "delta": 0.0
+        }
+      ]
+    }
+  ]
+}

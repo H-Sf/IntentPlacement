@@ -1,0 +1,39 @@
+{
+  "n_intents": 30,
+  "avg_time_s": 3.3759820333333312,
+  "total_time_s": 101.27946099999994,
+  "avg_time_net_s": 0.9978724999999987,
+  "total_retries": 3,
+  "total_wait_s": 70.0,
+  "n_failed": 0,
+  "json_parse_rate": 1.0,
+  "schema_rate": 0.9333333333333333,
+  "n_evaluated": 30,
+  "precision": 0.788888888888889,
+  "recall": 0.6722222222222223,
+  "f1": 0.6923809523809525,
+  "slo_latency": {
+    "n": 28,
+    "mean_rel_err": 0.011904761904761904,
+    "median_rel_err": 0.0,
+    "exact": 0.9642857142857143,
+    "within_tol": 0.9642857142857143,
+    "null_rate": 0.0,
+    "violation_rate": 0.0,
+    "tol": 0.1,
+    "n_no_ref": 2,
+    "invented": 0.0
+  },
+  "slo_bandwidth": {
+    "n": 16,
+    "mean_rel_err": 0.0,
+    "median_rel_err": 0.0,
+    "exact": 1.0,
+    "within_tol": 1.0,
+    "null_rate": 0.0,
+    "violation_rate": 0.0,
+    "tol": 0.1,
+    "n_no_ref": 14,
+    "invented": 0.0
+  }
+}
